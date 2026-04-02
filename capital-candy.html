@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Candy | Logo Design — Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      /* Capital Candy brand colors */
+      --cc-dark:   #3f332a;
+      --cc-red:    #db4553;
+      --cc-brown:  #6d4b38;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --prose-max: 70ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 250ms ease, color 250ms ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--cc-red);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cc-red);
+      outline-offset: 2px;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--cc-red); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+
+    /* ── HERO ── */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←';
+      font-size: 14px;
+      transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--cc-red);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__title em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .project-hero__period { color: var(--cc-red); }
+
+    .project-hero__intro {
+      margin-top: 32px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 70ch;
+      width: 100%;
+      line-height: 1.75;
+    }
+
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--c:hover { background: var(--cyan);    border-color: var(--cyan);    color: #003d4a; }
+    .tag--m:hover { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .tag--y:hover { background: var(--yellow);  border-color: var(--yellow);  color: #4a3a00; }
+    .tag--cc-brown:hover  { background: var(--cc-brown); border-color: var(--cc-brown); color: #fff; }
+    .tag--cc-red:hover    { background: var(--cc-red);   border-color: var(--cc-red);   color: #fff; }
+    .tag--cc-dark:hover   { background: var(--cc-dark);  border-color: var(--cc-dark);  color: #fff; }
+
+    /* ── HERO IMAGE ── */
+    .project-hero__image {
+      margin-top: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 860px;
+      border: 1px solid var(--divider);
+    }
+    .project-hero__image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── MAIN BODY ── */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__award {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cc-dark);
+      background: #f5ede8;
+      border: 1px solid #d4b89e;
+      border-radius: 20px;
+      padding: 5px 12px;
+      margin-top: 4px;
+    }
+    .sidebar__award::before {
+      content: '★';
+      color: var(--cc-red);
+      font-size: 11px;
+    }
+    body.dark .sidebar__award {
+      color: #e8c9b0;
+      background: rgba(109,75,56,0.2);
+      border-color: rgba(109,75,56,0.5);
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label.animate {
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.animate.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--cyan    { background: var(--cyan); }
+    .dot--magenta { background: var(--magenta); }
+    .dot--yellow  { background: var(--yellow); }
+    .dot--red     { background: var(--cc-red); }
+    .dot--cc-brown       { background: var(--cc-dark); }
+    .dot--cc-light-brown { background: var(--cc-brown); }
+
+    .content h2.section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: normal;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .content h3 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 70ch;
+      width: 100%;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content strong { color: var(--text-primary); font-weight: 600; }
+
+    /* ── IMAGE GRID ── */
+    .img-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .img-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .img-grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .img-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .img-grid img, .img-single img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      object-fit: contain;
+    }
+    .img-single {
+      margin-top: 28px;
+    }
+
+    /* ── CAPTION ── */
+    .img-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 10px;
+      max-width: 70ch;
+    }
+
+    /* ── PROCESS STEP: before/after ── */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .comparison__item {}
+    .comparison__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .comparison__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      object-fit: contain;
+    }
+    .comparison__caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ── COLOR PALETTE ── */
+    .palette {
+      display: flex;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      margin-top: 28px;
+    }
+    .palette__swatch {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      transition: flex 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .palette__swatch--wide  { flex: 1; }
+    .palette__swatch--narrow { flex: 1; }
+    .palette:hover .palette__swatch { flex: 1; }
+    .palette:hover .palette__swatch:hover { flex: 2; }
+    .palette__swatch-inner {
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .palette__name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .palette__hex {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease 40ms, transform 200ms ease 40ms;
+    }
+    .palette__swatch-inner--light .palette__name,
+    .palette__swatch-inner--light .palette__hex { color: #fff; }
+    .palette__swatch-inner--dark .palette__name,
+    .palette__swatch-inner--dark .palette__hex { color: rgba(255,255,255,0.85); }
+    .palette:hover .palette__swatch:hover .palette__name,
+    .palette:hover .palette__swatch:hover .palette__hex {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── COLOR VARIATIONS GRID ── */
+    .variations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .variation-item {}
+    .variation-item__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .variation-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+    }
+
+    /* ── TYPE SPECIMEN ── */
+    .type-display {
+      margin-top: 28px;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      overflow: hidden;
+    }
+    .type-display img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .type-display__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--divider);
+    }
+    .type-display__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .type-display__detail {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── FINAL MARK FEATURE ── */
+    .final-mark {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .final-mark__primary {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+    .final-mark__primary img {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .final-mark__alt {
+      background: var(--cc-dark);
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      gap: 16px;
+    }
+    .final-mark__alt img {
+      max-width: 160px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .final-mark__alt-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── TAKEAWAY CARDS ── */
+    .takeaways {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .takeaway {
+      border-left: 3px solid var(--divider);
+      padding: 16px 20px;
+    }
+    .takeaway:nth-child(1) { border-color: var(--cc-brown); }
+    .takeaway:nth-child(2) { border-color: var(--cc-red); }
+    .takeaway:nth-child(3) { border-color: var(--cc-dark); }
+    .takeaway__title {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .takeaway__desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+      max-width: var(--prose-max);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--cc-red); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--cyan); }
+    .footer__links a:nth-child(2)::after { background: var(--magenta); }
+    .footer__links a:nth-child(3)::after { background: var(--yellow); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* ── DARK MODE ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .nav__logo span { color: var(--cc-red); }
+      body:not(.light) .footer__cta .line2 { color: var(--cc-red); }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .nav__logo span { color: var(--cc-red); }
+    body.dark .footer__cta .line2 { color: var(--cc-red); }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--cc-red); }
+    body.light .footer__cta .line2 { color: var(--cc-red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .project-body { grid-template-columns: 1fr; gap: 48px; }
+      .sidebar { position: static; }
+      .comparison { grid-template-columns: 1fr; }
+      .final-mark { grid-template-columns: 1fr; }
+      .variations-grid { grid-template-columns: 1fr 1fr; }
+      .img-grid--3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+      .nav__links { gap: 20px; }
+      .img-grid--3 { grid-template-columns: 1fr 1fr; }
+      .img-grid--2 { grid-template-columns: 1fr; }
+      .variations-grid { grid-template-columns: 1fr; }
+      .palette { height: 80px; }
+      .final-mark { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Ryan Wood — home">Ryan Wood<span>.</span></a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">dark</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero" id="main-content">
+    <div class="project-hero__inner">
+      <a href="index.html#work" class="project-hero__back">All Work</a>
+
+      <p class="project-hero__label">Brand / Logo Design</p>
+      <h1 class="project-hero__title">
+        Capital Candy<span class="project-hero__period">.</span>
+      </h1>
+
+      <p class="project-hero__intro">
+        The Capital Candy Jar had an interesting starting point: a Capitol building, a candy jar, a bald eagle. But the logo wasn't doing anything with it. Everything felt pasted together. This was a student project to redesign it from scratch: find the concept hiding in those elements and build something that actually held together.
+      </p>
+
+      <div class="project-hero__tags" aria-label="Project tags">
+        <span class="tag tag--cc-brown">Solo Project</span>
+        <span class="tag tag--cc-red">Logo Design</span>
+        <span class="tag tag--cc-dark">Brand Identity</span>
+        <span class="tag tag--cc-red">Student Work</span>
+      </div>
+
+      <!-- Hero: final logo -->
+      <div class="project-hero__image" style="background: #ffffff; max-width: 860px; display: flex; align-items: center; justify-content: center; padding: 64px 80px;">
+        <img
+          src="images/final_logo.jpg"
+          alt="Capital Candy final logo mark: a chocolate-dipped strawberry with bald eagle wings and head, rendered in dark brown and red, with the words Capital Candy arched above"
+          style="max-width: 520px; width: 100%; height: auto; border: none; border-radius: 0;"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="project-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Project details">
+      <div class="sidebar__block">
+        <p class="sidebar__label">Client</p>
+        <p class="sidebar__value">The Capital Candy Jar
+          <span>Washington, D.C.</span>
+        </p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Type</p>
+        <p class="sidebar__value">Student Project
+          <span>Logo Redesign</span>
+        </p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Timeline</p>
+        <p class="sidebar__value">Fall 2022
+          <span>~2 months</span>
+        </p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Recognition</p>
+        <span class="sidebar__award">Graphis New Talent Gold</span>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Deliverables</p>
+        <p class="sidebar__value">
+          <span>Primary logo mark</span>
+          <span>Alternate compact mark</span>
+          <span>Color system</span>
+          <span>Typography / wordmark</span>
+          <span>Color variations</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content" id="content">
+
+      <!-- THE PROBLEM -->
+      <section aria-labelledby="problem-heading">
+        <h2 class="section-label"><span class="dot dot--red"></span>The Problem</h2>
+        <h3 id="problem-heading">A logo that couldn't decide what it was.</h3>
+        <p>The original Capital Candy Jar logo had all the right ingredients and none of the cohesion. There was a Capitol building icon, a candy jar, a star, and an American flag swoosh dropped into a corner for good measure. Each element pulled in a different direction. The type was heavy, the composition was crowded, and the overall effect was busy without being interesting.</p>
+        <p>The assignment was clear: modernize the brand. Make it feel like somewhere you'd actually want to go. The goal wasn't to keep what existed and tidy it up. It was to find the real concept and build from there.</p>
+
+        <div class="img-single" style="max-width: 360px;">
+          <img
+            src="images/original_capital_candy_jar_logo.jpg"
+            alt="The original Capital Candy Jar logo: a Capitol building icon beside the words 'The Capital Candy Jar' in red and blue, with an American flag motif in the upper right corner. Busy and unfocused."
+          />
+          <p class="img-caption">The original logo. Lots of elements, no clear hierarchy.</p>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section aria-labelledby="process-heading">
+        <h2 class="section-label"><span class="dot dot--cc-brown"></span>Process</h2>
+        <h3 id="process-heading">Thumbnails first. Then thumbnails again.</h3>
+        <p>The process started with a stack of quick sketches, trying to find a concept worth developing. Early directions explored candy jars, wrapped candies, stars, and eventually eagles. None of them clicked on their own.</p>
+        <p>The break came when the two biggest threads merged: the bald eagle for the capital, the candy store's actual product. A chocolate-covered strawberry as the eagle's body. Wings and tail feathers off the strawberry, eagle head on top. The concept was specific to this business in a way that a jar or a flag never would have been.</p>
+
+        <div class="img-single">
+          <img
+            src="images/thumbnail_sketches.jpg"
+            alt="A sheet of 12 hand-drawn logo thumbnail sketches exploring different directions: candy jars, wrapped candies, stars, and in the bottom row, early explorations of an eagle-candy hybrid concept"
+          />
+          <p class="img-caption">Early thumbnails. The eagle concept starts to emerge in the bottom row.</p>
+        </div>
+
+        <p style="margin-top: 32px;">The first digital versions took the concept too literally. Too many details, too many colors, talons holding a lollipop, a banner across the top. It read like a band logo or a T-shirt graphic, not something that could live on a storefront or a business card.</p>
+
+        <div class="comparison" style="margin-top: 24px;">
+          <div class="comparison__item">
+            <p class="comparison__label">Thumbnail Refinement</p>
+            <div style="height: 320px; border-radius: 8px; border: 1px solid var(--divider); overflow: hidden; background: #fff;">
+              <img
+                class="comparison__img"
+                src="images/thumbnail_refinement.jpg"
+                alt="An early black and white digital sketch showing the strawberry-eagle concept: a strawberry body with spread wings on either side, rough and unrefined"
+                style="width: 100%; height: 100%; object-fit: contain; border: none; border-radius: 0;"
+              />
+            </div>
+            <p class="comparison__caption">The concept locked in sketch form.</p>
+          </div>
+          <div class="comparison__item">
+            <p class="comparison__label">First Digital Attempt</p>
+            <div style="height: 320px; border-radius: 8px; border: 1px solid var(--divider); overflow: hidden; background: #fff;">
+              <img
+                class="comparison__img"
+                src="images/digital_roughs_after_thumbnails.webp"
+                alt="Two early digital versions of the logo showing an over-illustrated eagle-strawberry hybrid with brown wings, a red strawberry body with green leaf, golden stars, talons, and in the left version, a lollipop held in one claw. Far too complex and detailed for a logo."
+                style="width: 100%; height: 100%; object-fit: contain; border: none; border-radius: 0;"
+              />
+            </div>
+            <p class="comparison__caption">Good concept, wrong execution. Too detailed to function as a logo.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 32px;">The problem was that a logo needs to work small. At favicon size, at embroidery scale, printed on a bag. All that detail collapses. So the direction shifted: keep the concept, lose the illustration. Build it from simple, symmetrical shapes that hold together at any scale.</p>
+
+        <p>A significant amount of time went into the wings and tail feathers specifically. The simplified forms needed to read as both feathers and an eagle in silhouette without leaning on detail to do the work.</p>
+
+        <div class="img-single">
+          <img
+            src="images/wings_and_tail_feather_exploration.jpg"
+            alt="A exploration sheet showing different wing and tail feather shape options: from detailed segmented feathers in pink and teal on the left, to progressively simpler angular forms, to small rounded tail feather options in brown, red, white, and black on the right"
+          />
+          <p class="img-caption">Wing and tail feather explorations. The goal was a form that read as feathers without needing to illustrate every one.</p>
+        </div>
+      </section>
+
+      <!-- THE MARK -->
+      <section aria-labelledby="mark-heading">
+        <h2 class="section-label"><span class="dot dot--red"></span>The Mark</h2>
+        <h3 id="mark-heading">Simple enough to scale. Specific enough to remember.</h3>
+        <p>The final logo is symmetrical and mark-first: a chocolate-dipped strawberry body at the center, spread eagle wings on either side, and the eagle's head on top. The strawberry's rounded form creates the natural silhouette of a bird in flight. The wordmark sits in an arc above, set in HWT Artz, a typeface with enough weight and personality without tipping into novelty.</p>
+        <p>A condensed alternate mark handles small applications. Same concept, compressed for caps, pins, or anywhere the full mark wouldn't fit.</p>
+
+        <div class="final-mark">
+          <div class="final-mark__primary" style="background: #ffffff; padding: 64px 48px;">
+            <img
+              src="images/final_logo.jpg"
+              alt="The final Capital Candy logo mark: a chocolate-dipped strawberry with spread eagle wings and an eagle head, with 'Capital Candy' set in a bold arched wordmark above. Dark brown, red, and medium brown colorway."
+              style="max-width: 380px;"
+            />
+          </div>
+          <div class="final-mark__alt" style="background: #ffffff; padding: 64px 48px;">
+            <img
+              src="images/alt_logo.jpg"
+              alt="The alternate compact Capital Candy mark: a simplified version showing just the strawberry crown and tail feathers beneath the arched wordmark, designed for small applications like caps or pins"
+              style="max-width: 240px;"
+            />
+          </div>
+        </div>
+        <p class="img-caption" style="margin-top: 12px;">Primary mark and compact alternate. Both use the same shapes. The alternate strips back to the essential read.</p>
+      </section>
+
+      <!-- COLOR & TYPE -->
+      <section aria-labelledby="system-heading">
+        <h2 class="section-label"><span class="dot dot--cc-light-brown"></span>Color &amp; Type</h2>
+        <h3 id="system-heading">Pulled straight from the subject matter.</h3>
+        <p>The palette came directly from the concept. Dark feather brown from a bald eagle, strawberry red from the fruit itself, and a lighter milk chocolate tone that bridges the two. Nothing arbitrary.</p>
+
+        <!-- COLOR PALETTE -->
+        <div class="palette" role="img" aria-label="Capital Candy color palette: Feather (#3f332a), Strawberry (#db4553), Milk Chocolate (#6d4b38)">
+          <div class="palette__swatch palette__swatch--wide" style="background: #3f332a;">
+            <div class="palette__swatch-inner palette__swatch-inner--light">
+              <p class="palette__name">Feather</p>
+              <p class="palette__hex">#3f332a</p>
+            </div>
+          </div>
+          <div class="palette__swatch palette__swatch--narrow" style="background: #db4553;">
+            <div class="palette__swatch-inner palette__swatch-inner--light">
+              <p class="palette__name">Strawberry</p>
+              <p class="palette__hex">#db4553</p>
+            </div>
+          </div>
+          <div class="palette__swatch palette__swatch--narrow" style="background: #6d4b38;">
+            <div class="palette__swatch-inner palette__swatch-inner--light">
+              <p class="palette__name">Milk Chocolate</p>
+              <p class="palette__hex">#6d4b38</p>
+            </div>
+          </div>
+        </div>
+        <p class="img-caption">Hover each swatch to see the name and hex value.</p>
+
+        <!-- TYPE -->
+        <p style="margin-top: 32px;">The typeface is HWT Artz, a display face with enough character to match the mark without competing with it. Set in an arc, it gives the logotype the kind of lockup that works on a sign, a bag, or a storefront equally well.</p>
+
+        <div class="type-display">
+          <div style="background: #ffffff; padding: 40px 32px;">
+            <img
+              src="images/type_specimen.jpg"
+              alt="Type specimen showing 'CAPITAL CANDY, THE CANDY CAPITAL' set in HWT Artz typeface, a bold condensed display font in dark brown, with 'HWT ARTZ' labeled in the lower right corner"
+              style="width: 100%; height: auto; display: block;"
+            />
+          </div>
+          <div class="type-display__footer">
+            <span class="type-display__name">HWT Artz</span>
+            <span class="type-display__detail">Display / Wordmark</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VARIATIONS -->
+      <section aria-labelledby="variations-heading">
+        <h2 class="section-label"><span class="dot dot--red"></span>Variations</h2>
+        <h3 id="variations-heading">One mark, multiple contexts.</h3>
+        <p>A logo needs to hold up in situations you can't always predict. These variations cover the core use cases: brand color backgrounds for packaging and apparel, a single-color silhouette for print, and a standalone red version for light surfaces.</p>
+
+        <div class="variations-grid">
+          <div class="variation-item">
+            <p class="variation-item__label">On Red</p>
+            <img
+              src="images/Asset_6.jpg"
+              alt="Capital Candy logo in black on a red background, showing the silhouette version for brand color applications"
+            />
+          </div>
+          <div class="variation-item">
+            <p class="variation-item__label">On Brown</p>
+            <img
+              src="images/Asset_7.jpg"
+              alt="Capital Candy logo in black on a medium brown background, the Milk Chocolate brand color"
+            />
+          </div>
+          <div class="variation-item">
+            <p class="variation-item__label">Red on White</p>
+            <div style="background: #ffffff; border-radius: 8px; border: 1px solid var(--divider); padding: 24px;">
+              <img
+                src="images/red.jpg"
+                alt="Capital Candy logo in red on a white background, for light surface applications"
+                style="border: none; border-radius: 0;"
+              />
+            </div>
+          </div>
+          <div class="variation-item">
+            <p class="variation-item__label">Black Silhouette</p>
+            <div style="background: #ffffff; border-radius: 8px; border: 1px solid var(--divider); padding: 24px;">
+              <img
+                src="images/Asset_5.jpg"
+                alt="Capital Candy logo as a pure black silhouette for single-color print applications"
+                style="border: none; border-radius: 0;"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFLECTION -->
+      <section aria-labelledby="reflection-heading">
+        <h2 class="section-label"><span class="dot dot--cc-brown"></span>Reflection</h2>
+        <h3 id="reflection-heading">What this project taught me about logos.</h3>
+        <p>This was one of my earlier logo projects, and the biggest thing it clarified was the difference between illustration and identity design. The first round of digital work looked fine at full size. It fell apart at any other size. A logo isn't a graphic you zoom in on. It's something that has to communicate instantly, at a distance, in one color if necessary.</p>
+
+        <div class="takeaways" style="margin-top: 32px;">
+          <div class="takeaway">
+            <p class="takeaway__title">The concept has to do the work</p>
+            <p class="takeaway__desc">The strawberry-eagle merge worked because it was specific and earned. Two symbols that independently made sense for this brand, combined into one form. That's the kind of concept that holds up over time.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Simplicity is a technical constraint, not an aesthetic preference</p>
+            <p class="takeaway__desc">Logos live at small sizes, in one color, embroidered, printed on packaging with no budget. The simplification from the first digital round to the final mark wasn't about taste. It was about function. The detail had to go because it wouldn't survive real use.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Recognition means something when you earn it the hard way</p>
+            <p class="takeaway__desc">The project won Graphis New Talent Gold. For a student project, that was real confirmation the concept landed beyond the classroom. More than the award, working through why the first direction failed was the part that stuck.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;" onclick="(function(){var p=['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];var e=document.getElementById('footer-made');var i=((e.dataset.idx|0)+1)%p.length;e.dataset.idx=i;e.innerHTML=p[i]+' &middot; ryan wood &middot; austin, tx';})()">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/cdn-cgi/l/email-protection#2d45484141426d5f544c43455a424249034e4240">email</a>
+          <a href="resume.pdf" target="_blank" rel="noopener">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank" rel="noopener">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      labels.forEach(function(el) { el.classList.add('animate'); });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+
+    // Dark mode
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) {
+        document.body.classList.add('dark');
+        document.body.classList.remove('light');
+        btn.textContent = 'light';
+      } else {
+        document.body.classList.add('light');
+        document.body.classList.remove('dark');
+        btn.textContent = 'dark';
+      }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) {
+            document.body.classList.add('dark');
+            document.body.classList.remove('light');
+            btn.textContent = 'light';
+          } else {
+            document.body.classList.add('light');
+                       document.body.classList.remove('dark');
+            btn.textContent = 'dark';
+          }
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

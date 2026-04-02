@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About, Ryan Wood Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --section-gap: 120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--magenta); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a.active { color: var(--text-primary); }
+    .nav__links a.active::after { width: 100%; background: var(--magenta); }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot--cyan    { background: var(--cyan); }
+    .dot--magenta { background: var(--magenta); }
+    .dot--yellow  { background: var(--yellow); }
+
+    /* KEYFRAMES */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes wordReveal {
+      from { opacity: 0; transform: translateY(40px) skewY(3deg); }
+      to   { opacity: 1; transform: translateY(0) skewY(0deg); }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100vh - 65px);
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 80px 0;
+      gap: 60px;
+    }
+    .hero__photo {
+      position: relative;
+      max-width: 85%;
+      justify-self: center;
+      cursor: grab;
+      user-select: none;
+      opacity: 0;
+      animation: slideInLeft 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.1s forwards;
+    }
+    .hero__photo.dragging {
+      cursor: grabbing;
+      animation: none;
+      opacity: 1;
+    }
+    .hero__photo.springing {
+      animation: none;
+      opacity: 1;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes springBack {
+      0%   { transform: translate(var(--drag-x), var(--drag-y)); }
+      40%  { transform: translate(calc(var(--drag-x) * -0.25), calc(var(--drag-y) * -0.25)); }
+      65%  { transform: translate(calc(var(--drag-x) * 0.1), calc(var(--drag-y) * 0.1)); }
+      82%  { transform: translate(calc(var(--drag-x) * -0.04), calc(var(--drag-y) * -0.04)); }
+      100% { transform: translate(0px, 0px); }
+    }
+    .hero__photo.jiggling {
+      animation: none;
+    }
+    .hero__photo__frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.10);
+    }
+    .hero__photo__frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      transition: transform 8s ease;
+      display: block;
+    }
+    .hero__photo:hover .hero__photo__frame img { transform: scale(1.03); }
+    .hero__photo::before {
+      content: '';
+      position: absolute;
+      top: -8px; left: -8px;
+      width: 48px; height: 48px;
+      border-top: 3px solid var(--cyan);
+      border-left: 3px solid var(--cyan);
+      border-radius: 4px 0 0 0;
+      z-index: 1;
+    }
+    .hero__photo::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; right: -8px;
+      width: 48px; height: 48px;
+      border-bottom: 3px solid var(--magenta);
+      border-right: 3px solid var(--magenta);
+      border-radius: 0 0 4px 0;
+      z-index: 1;
+    }
+    .hero__content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 20px 0 0;
+      animation: slideInRight 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s both;
+    }
+    .hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 32px; display: flex; align-items: center; gap: 10px;
+    }
+    .hero__label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--yellow); }
+    .hero__headline {
+      font-family: var(--serif); font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.0;
+    }
+    .hero__headline .word {
+      display: inline-block;
+      animation: wordReveal 0.6s cubic-bezier(0.25,0.46,0.45,0.94) both;
+    }
+    .hero__headline .word:nth-child(1) { animation-delay: 0.35s; }
+    .hero__headline .word:nth-child(2) { animation-delay: 0.52s; margin-left: 0.25em; }
+    .hero__headline .word.italic { font-style: italic; }
+    .hero__headline .period { color: var(--magenta); }
+    .hero__sub {
+      margin-top: 28px; font-size: 15px; color: var(--text-secondary);
+      max-width: 360px; line-height: 1.7;
+      animation: fadeUp 0.6s ease 0.9s both;
+    }
+    .hero__actions {
+      margin-top: 40px; display: flex; gap: 16px;
+      animation: fadeUp 0.6s ease 1.05s both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; font-size: 13px; font-weight: 500;
+      padding: 11px 22px; border-radius: 6px; transition: all 200ms ease; cursor: pointer;
+    }
+    .btn--primary { background: var(--text-primary); color: #fff; }
+    .btn--primary:hover { background: #333; transform: translateY(-1px); }
+    .btn--ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--divider); }
+    .btn--ghost:hover { border-color: var(--cyan); color: var(--text-primary); transform: translateY(-1px); }
+
+    /* BIO */
+    .bio { padding: var(--section-gap) 0; border-top: 1px solid var(--divider); }
+    .bio__inner { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+    .bio__left { position: sticky; top: 100px; }
+    .bio__pull {
+      font-family: var(--serif); font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 400; font-style: italic; line-height: 1.4; letter-spacing: -0.01em;
+    }
+    .bio__pull em { font-style: italic; color: var(--text-primary); }
+    .bio__attribution {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .bio__right p { font-size: 16px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; max-width: 70ch; }
+    .bio__right p:last-child { margin-bottom: 0; }
+    .bio__right strong { color: var(--text-primary); font-weight: 600; }
+    .bio__right a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; transition: color 150ms ease; }
+    .bio__right a:hover { color: var(--cyan); }
+
+    /* THINGS I LOVE */
+    .loves { padding: var(--section-gap) 0; border-top: 1px solid var(--divider); }
+    .loves__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+
+    .love-item {
+      padding: 28px 30px; background: var(--surface); border-radius: 2px;
+      transition: background 200ms ease;
+    }
+    .love-item:nth-child(3n+1) { border-top: 3px solid var(--cyan); }
+    .love-item:nth-child(3n+2) { border-top: 3px solid var(--magenta); }
+    .love-item:nth-child(3n+3) { border-top: 3px solid var(--yellow); }
+    .love-item:hover { background: var(--divider); }
+    .love-item__icon { font-size: 22px; margin-bottom: 12px; display: block; }
+    .love-item__title { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .love-item__desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; max-width: 70ch; }
+
+    /* READING BOOKLIST POPOVER */
+    .love-item--reading { position: relative; }
+
+    /* Badge: pulsing dot + book count */
+    .reading-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 3px 8px 3px 5px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+    .love-item--reading:hover .reading-badge {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+    .reading-badge__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.75); }
+    }
+    .booklist {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      width: 100%;
+      background: var(--text-primary);
+      color: #fff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 10;
+    }
+    .booklist::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 24px;
+      border: 6px solid transparent;
+      border-top-color: var(--text-primary);
+    }
+    .love-item--reading:hover .booklist {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .booklist__label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+    .booklist__item {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.85);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-style: italic;
+    }
+    .booklist__item:last-child { border-bottom: none; }
+    .booklist__item--current { color: var(--yellow); }
+
+    .awards { padding: var(--section-gap) 0; border-top: 1px solid var(--divider); }
+    .awards__list { margin-top: 48px; }
+    .award-row {
+      display: grid; grid-template-columns: 1fr auto auto;
+      align-items: center; gap: 32px; padding: 24px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .award-row:first-child { border-top: 1px solid var(--divider); }
+    .award__name { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .award__category { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .award__badge { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 4px; }
+    .award__badge--gold { background: #FFF3CD; color: #8A6200; }
+    .award__badge--award { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--divider); }
+    .award__year { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--divider); padding: 80px 0 60px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--cyan); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a { font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative; }
+    .footer__links a::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease; }
+    .footer__links a:nth-child(1)::after { background: var(--cyan); }
+    .footer__links a:nth-child(2)::after { background: var(--magenta); }
+    .footer__links a:nth-child(3)::after { background: var(--yellow); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 60px 0 40px; gap: 40px; }
+      .hero__photo { max-width: 480px; margin: 0 auto; width: 100%; padding: 8px; }
+      .hero__photo::before { display: none; }
+      .hero__photo::after { display: none; }
+      .hero__content { padding: 0 var(--pad-x) 48px; }
+      .bio__inner { grid-template-columns: 1fr; gap: 40px; }
+      .bio__left { position: static; }
+      .loves__grid { grid-template-columns: 1fr 1fr; }
+      .award-row { grid-template-columns: 1fr auto; }
+      .award__year { display: none; }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; --section-gap: 80px; }
+      .nav__links { gap: 20px; }
+      .loves__grid { grid-template-columns: 1fr; }
+      .hero__content { padding: 40px var(--pad-x) 60px; }
+      .award-row { grid-template-columns: 1fr; gap: 8px; }
+      .award__badge { align-self: flex-start; }
+    }
+
+    /* ── DARK MODE (system preference + manual override) ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .nav__logo span { color: var(--cyan); }
+      body:not(.light) .footer__cta .line2 { color: var(--magenta); }
+      body:not(.light) .btn--primary { background: var(--cyan); color: #111; }
+      body:not(.light) .btn--primary:hover { background: #00d4f5; }
+      body:not(.light) .btn--ghost { border-color: #333; }
+      body:not(.light) .btn--ghost:hover { border-color: var(--magenta); color: var(--text-primary); }
+      body:not(.light) .award__badge--gold { background: #2a2000; color: var(--yellow); }
+      body:not(.light) .reading-badge { background: #1a1a1a; border-color: #333; }
+      body:not(.light) .booklist { background: #1a1a1a; border: 1px solid #2a2a2a; }
+      body:not(.light) .booklist::after { border-top-color: #1a1a1a; }
+      body:not(.light) .tag--nda-wrap .tooltip { background: #F5F5F5; color: #111; }
+      body:not(.light) .tag--nda-wrap .tooltip::after { border-top-color: #F5F5F5; }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .nav__logo span { color: var(--cyan); }
+    body.dark .footer__cta .line2 { color: var(--magenta); }
+    body.dark .btn--primary { background: var(--cyan); color: #111; }
+    body.dark .btn--primary:hover { background: #00d4f5; }
+    body.dark .btn--ghost { border-color: #333; }
+    body.dark .btn--ghost:hover { border-color: var(--magenta); color: var(--text-primary); }
+    body.dark .award__badge--gold { background: #2a2000; color: var(--yellow); }
+    body.dark .reading-badge { background: #1a1a1a; border-color: #333; }
+    body.dark .booklist { background: #1a1a1a; border: 1px solid #2a2a2a; }
+    body.dark .booklist::after { border-top-color: #1a1a1a; }
+    body.dark .tag--nda-wrap .tooltip { background: #F5F5F5; color: #111; }
+    body.dark .tag--nda-wrap .tooltip::after { border-top-color: #F5F5F5; }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--magenta); }
+    body.light .footer__cta .line2 { color: var(--cyan); }
+    body { transition: background 250ms ease, color 250ms ease; }
+    .dark-toggle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      letter-spacing: 0.01em;
+      transition: color 150ms ease;
+      font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--cyan);
+      color: #003d4a;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Ryan Wood<span>.</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a class="active">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle">dark</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <section class="hero">
+      <div class="hero__photo" id="draggable-photo">
+        <div class="hero__photo__frame">
+          <img src="images/PXL_20250511_011657401_MP.webp" alt="Ryan Wood" />
+        </div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__label">Designer · Austin, TX</p>
+        <h1 class="hero__headline">
+          <span class="word">Hello</span>
+          <span class="word italic">again<span class="period">.</span></span>
+        </h1>
+        <p class="hero__sub">I design across UX, brand, and web with a research-first approach. Currently at Studio Brownstone.</p>
+        <div class="hero__actions">
+          <a href="https://www.linkedin.com/in/ryanhwood/" target="_blank" class="btn btn--primary">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank" class="btn btn--ghost">View Résumé<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <section class="bio">
+        <div class="bio__inner">
+          <div class="bio__left">
+            <h2 class="section-label"><span class="dot dot--magenta"></span>About</h2>
+            <p class="bio__pull"><em>"The good is the beautiful."</em><span class="bio__attribution">Plato</span></p>
+          </div>
+          <div class="bio__right">
+            <p>I'm a designer based in Austin. I've done contract work at Huge and picked up a Graphis Gold along the way. Right now I'm at Studio Brownstone, an interior design firm, building websites and 3D models alongside the brand work. It's an unusual mix, and I like it that way.</p>
+            <p>My process starts with research. Interviews, usability testing, digging through data until the actual problem becomes clear.</p>
+            <p>On the side, I take on freelance work: websites and logos. <a href="mailto:rhwood01@gmail.com">Get in touch</a> if you have something in mind.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="loves">
+        <h2 class="section-label"><span class="dot dot--cyan"></span>Things I Love</h2>
+        <p style="font-size:15px;color:var(--text-secondary);max-width:480px;line-height:1.7;">Outside of design, here's what actually makes me tick.</p>
+        <div class="loves__grid">
+          <div class="love-item">
+            <span class="love-item__icon">🌱</span>
+            <h3 class="love-item__title">Good Vegan Food</h3>
+            <p class="love-item__desc">Austin has no shortage of it.</p>
+          </div>
+          <div class="love-item love-item--reading">
+            <div class="reading-badge">
+              <span class="reading-badge__dot"></span>
+              4 books
+            </div>
+            <span class="love-item__icon">📖</span>
+            <h3 class="love-item__title">Reading</h3>
+            <p class="love-item__desc">Currently working through <em>Blood Meridian</em>.</p>
+            <div class="booklist">
+              <p class="booklist__label">2025 reading list</p>
+              <p class="booklist__item">Atomic Habits</p>
+              <p class="booklist__item">Drive: The Surprising Truth About What Motivates Us</p>
+              <p class="booklist__item">Between Two Fires</p>
+              <p class="booklist__item booklist__item--current">Blood Meridian ← currently reading</p>
+            </div>
+          </div>
+          <div class="love-item">
+            <span class="love-item__icon">🎬</span>
+            <h3 class="love-item__title">Going to the Movies</h3>
+            <p class="love-item__desc">No Other Choice was snubbed.</p>
+          </div>
+          <div class="love-item">
+            <span class="love-item__icon">🏓</span>
+            <h3 class="love-item__title">Pickleball</h3>
+            <p class="love-item__desc">Don't knock it till you try it.</p>
+          </div>
+          <div class="love-item">
+            <span class="love-item__icon">🎮</span>
+            <h3 class="love-item__title">Video Games</h3>
+            <p class="love-item__desc">Factorio anyone?</p>
+          </div>
+          <div class="love-item">
+            <span class="love-item__icon">🫙</span>
+            <h3 class="love-item__title">Collecting</h3>
+            <p class="love-item__desc">Records, stamps, blu-rays, spoons.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="awards">
+        <h2 class="section-label"><span class="dot dot--yellow"></span>Recognition</h2>
+        <div class="awards__list">
+          <div class="award-row">
+            <div>
+              <p class="award__name">Graphis New Talent</p>
+              <p class="award__category">Brand Design</p>
+            </div>
+            <span class="award__badge award__badge--gold">Gold</span>
+            <span class="award__year">2023</span>
+          </div>
+          <div class="award-row">
+            <div>
+              <p class="award__name">Flux Student Competition</p>
+              <p class="award__category">UI/UX · Interactive</p>
+            </div>
+            <span class="award__badge award__badge--award">Award</span>
+            <span class="award__year">2023</span>
+          </div>
+          <div class="award-row">
+            <div>
+              <p class="award__name">Flux Student Competition</p>
+              <p class="award__category">Packaging</p>
+            </div>
+            <span class="award__badge award__badge--award">Award</span>
+            <span class="award__year">2022</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links">
+          <a href="mailto:rhwood01@gmail.com">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+    // Scroll reveal
+    function revealOnScroll(selector, delayFn) {
+      var els = Array.from(document.querySelectorAll(selector));
+      if (!els.length) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            el.style.animationDelay = delayFn(els.indexOf(el));
+            el.classList.add('is-visible');
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+      els.forEach(function(el) { io.observe(el); });
+    }
+    revealOnScroll('.love-item', function(i) { return (i * 60) + 'ms'; });
+    revealOnScroll('.award-row', function(i) { return (i * 80) + 'ms'; });
+
+    // Draggable photo
+    (function() {
+      var el = document.getElementById('draggable-photo');
+      if (!el) return;
+      var startX, startY, initX = 0, initY = 0, isDragging = false;
+      el.addEventListener('mousedown', function(e) {
+        e.preventDefault(); isDragging = true;
+        el.style.animation = 'none'; el.style.opacity = '1';
+        el.classList.add('dragging'); el.classList.remove('springing');
+        startX = e.clientX - initX; startY = e.clientY - initY;
+      });
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        initX = e.clientX - startX; initY = e.clientY - startY;
+        el.style.transform = 'translate(' + initX + 'px, ' + initY + 'px)';
+      });
+      function springRelease() {
+        isDragging = false; el.classList.remove('dragging');
+        var fromX = initX, fromY = initY; initX = 0; initY = 0;
+        var startTime = null;
+        function springEase(t) { return 1 - Math.cos(t * Math.PI * 2.4) * Math.pow(1 - t, 2.4); }
+        function animate(ts) {
+          if (!startTime) startTime = ts;
+          var t = Math.min((ts - startTime) / 600, 1);
+          el.style.transform = 'translate(' + (fromX*(1-springEase(t))) + 'px, ' + (fromY*(1-springEase(t))) + 'px)';
+          if (t < 1) requestAnimationFrame(animate); else el.style.transform = 'translate(0px,0px)';
+        }
+        requestAnimationFrame(animate);
+      }
+      document.addEventListener('mouseup', function() { if (isDragging) springRelease(); });
+      el.addEventListener('touchstart', function(e) {
+        var t = e.touches[0]; isDragging = true;
+        el.style.animation = 'none'; el.style.opacity = '1';
+        el.classList.add('dragging'); startX = t.clientX - initX; startY = t.clientY - initY;
+      });
+      document.addEventListener('touchmove', function(e) {
+        if (!isDragging) return; var t = e.touches[0];
+        initX = t.clientX - startX; initY = t.clientY - startY;
+        el.style.transform = 'translate(' + initX + 'px, ' + initY + 'px)';
+      });
+      document.addEventListener('touchend', function() { if (isDragging) springRelease(); });
+    })();
+
+    // Footer click rotation
+    (function() {
+      var phrases = ['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];
+      var idx = 0;
+      var el = document.getElementById('footer-made');
+      if (!el) return;
+      el.addEventListener('click', function() {
+        idx = (idx + 1) % phrases.length;
+        el.innerHTML = phrases[idx] + ' &middot; ryan wood &middot; austin, tx';
+      });
+    })();
+    // System theme detection + manual override
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) { document.body.classList.add('dark'); document.body.classList.remove('light'); btn.textContent = 'light'; }
+      else { document.body.classList.add('light'); document.body.classList.remove('dark'); btn.textContent = 'dark'; }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) { document.body.classList.add('dark'); document.body.classList.remove('light'); btn.textContent = 'light'; }
+          else { document.body.classList.add('light'); document.body.classList.remove('dark'); btn.textContent = 'dark'; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

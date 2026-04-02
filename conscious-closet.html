@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conscious Closet | Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --prose-max: 70ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 250ms ease, color 250ms ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--cyan);
+      color: #003d4a;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--magenta); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+
+    /* ── HERO ── */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←';
+      font-size: 14px;
+      transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--magenta);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__title em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .project-hero__period { color: var(--magenta); }
+
+    .project-hero__intro {
+      margin-top: 32px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 70ch;
+      width: 100%;
+      line-height: 1.75;
+    }
+
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--c:hover { background: var(--cyan);    border-color: var(--cyan);    color: #003d4a; }
+    .tag--m:hover { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .tag--y:hover { background: var(--yellow);  border-color: var(--yellow);  color: #4a3a00; }
+
+    /* ── HERO IMAGE ── */
+    .project-hero__image {
+      margin-top: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 860px;
+      border: 1px solid var(--divider);
+    }
+    .project-hero__image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── MAIN BODY ── */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .sidebar__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--yellow); flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label.animate {
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.animate.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--cyan    { background: var(--cyan); }
+    .dot--magenta { background: var(--magenta); }
+    .dot--yellow  { background: var(--yellow); }
+
+    .content h2.section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: normal;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .content h3 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 70ch;
+      width: 100%;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Numbered list - challenges */
+    .ol--numbered {
+      counter-reset: item;
+      list-style: none;
+      margin-top: 8px;
+    }
+    .content .ol--numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      padding-left: 0;
+      border-left: none;
+      margin-bottom: 28px;
+      align-items: start;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content .ol--numbered li::before {
+      content: counter(item);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #888888;
+      line-height: 1.5;
+    }
+
+    /* Plain bordered list */
+    .content ol.ol--plain {
+      list-style: none;
+      margin-top: 8px;
+    }
+    .content ol.ol--plain li {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 16px;
+      border-left: 2px solid var(--divider);
+      max-width: 70ch;
+      width: 100%;
+    }
+
+    /* Bullet list */
+    .content ul.ul--plain {
+      list-style: none;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    .content ul.ul--plain li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 16px;
+      border-left: 2px solid var(--divider);
+      margin-bottom: 10px;
+      max-width: 70ch;
+      width: 100%;
+    }
+
+    /* ── SURVEY LINK ── */
+    .survey-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 20px 0 24px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .survey-link:hover {
+      background: var(--cyan);
+      color: #003d4a;
+    }
+    .survey-link::after {
+      content: '↗';
+      font-size: 12px;
+    }
+
+    /* ── ARCHETYPES ── */
+    .archetypes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .archetype {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px 28px;
+      border: 1px solid var(--divider);
+    }
+    .archetype__icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+    }
+    .archetype__name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .archetype__section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+    .archetype ul {
+      list-style: none;
+      padding: 0;
+    }
+    .archetype ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .archetype ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .archetype--stress { border-top: 3px solid var(--magenta); }
+    .archetype--conscious { border-top: 3px solid var(--cyan); }
+
+    /* ── IMAGE GRID ── */
+    .img-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .img-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .img-grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .img-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .img-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      object-fit: contain;
+    }
+    .img-single {
+      margin-top: 28px;
+    }
+    .img-single img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+    }
+
+    /* ── VIDEO DEMOS ── */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 28px;
+    }
+    .demo-item {}
+    .demo-item__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .demo-item__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-top: 12px;
+      max-width: var(--prose-max);
+    }
+    .demo-item video {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+    }
+    /* Full-width video (for the 5th one) */
+    .demo-item--full {
+      grid-column: 1 / -1;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── HOW MIGHT WE ── */
+    .hmw-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .hmw-list li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 3px solid var(--divider);
+    }
+    .hmw-list li:nth-child(1) { border-color: var(--magenta); color: var(--magenta); font-size: 16px; font-style: italic; font-weight: 600; }
+    .hmw-list li:nth-child(2) { border-color: var(--divider); }
+    .hmw-list li:nth-child(3) { border-color: var(--divider); }
+    .hmw-list li:nth-child(4) { border-color: var(--divider); }
+
+    /* ── TAKEAWAY CARDS ── */
+    .takeaways {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .takeaway {
+      border-left: 3px solid var(--divider);
+      padding: 16px 20px;
+    }
+    .takeaway:nth-child(1) { border-color: var(--cyan); }
+    .takeaway:nth-child(2) { border-color: var(--magenta); }
+    .takeaway:nth-child(3) { border-color: var(--yellow); }
+    .takeaway__title {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .takeaway__desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+      max-width: var(--prose-max);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--cyan); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--cyan); }
+    .footer__links a:nth-child(2)::after { background: var(--magenta); }
+    .footer__links a:nth-child(3)::after { background: var(--yellow); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* ── DARK MODE ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .nav__logo span { color: var(--cyan); }
+      body:not(.light) .footer__cta .line2 { color: var(--magenta); }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .nav__logo span { color: var(--cyan); }
+    body.dark .footer__cta .line2 { color: var(--magenta); }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--magenta); }
+    body.light .footer__cta .line2 { color: var(--cyan); }
+
+    /* ── VISUAL SYSTEM BLOCKS ── */
+    .vs-block {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--divider);
+    }
+    .vs-block:first-of-type {
+      margin-top: 28px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .vs-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .vs-sublabel {
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Manrope', sans-serif;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── TYPE SPECIMENS ── */
+    .type-specimens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .type-specimen {
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      font-family: 'Manrope', sans-serif;
+    }
+    .type-specimen__display {
+      padding: 24px 20px 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .type-specimen__big {
+      font-family: 'Manrope', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: #5a3030;
+      letter-spacing: -0.02em;
+    }
+    .type-specimen__alpha {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #9a6060;
+      letter-spacing: 0.02em;
+      margin-top: 12px;
+    }
+    .type-specimen__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--divider);
+    }
+    .type-specimen__weight {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+    .type-specimen__num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── COLOR PALETTE ── */
+    .palette {
+      display: flex;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .palette__swatch {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      transition: flex 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .palette__swatch--wide  { flex: 3; }
+    .palette__swatch--narrow { flex: 1.5; }
+    .palette:hover .palette__swatch { flex: 1.5; }
+    .palette:hover .palette__swatch:hover { flex: 4; }
+    .palette__swatch-inner {
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .palette__name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5a3030;
+      margin-bottom: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .palette__hex {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: #5a3030;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease 40ms, transform 200ms ease 40ms;
+    }
+    .palette__swatch-inner--dark .palette__name,
+    .palette__swatch-inner--dark .palette__hex { color: #fff; }
+    .palette__swatch-inner--light .palette__name,
+    .palette__swatch-inner--light .palette__hex { color: #fff; }
+    .palette:hover .palette__swatch:hover .palette__name,
+    .palette:hover .palette__swatch:hover .palette__hex {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CC STYLE TAGS ── */
+    .cc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .cc-tag {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #EDA5A5;
+      background: #FDF0F0;
+      color: #7a3535;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+      letter-spacing: 0.01em;
+    }
+    .cc-tag:hover {
+      background: #f9dede;
+      border-color: #C94040;
+    }
+    .cc-tag--selected,
+    .cc-tag[aria-pressed="true"] {
+      background: #C94040;
+      border-color: #C94040;
+      color: #fff;
+    }
+    .cc-tag:active { transform: scale(0.96); }
+    body.dark .cc-tag {
+      background: rgba(201, 64, 64, 0.1);
+      border-color: rgba(201, 64, 64, 0.4);
+      color: #f0b0b0;
+    }
+    body.dark .cc-tag--selected,
+    body.dark .cc-tag[aria-pressed="true"] {
+      background: #C94040;
+      border-color: #C94040;
+      color: #fff;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .project-body { grid-template-columns: 1fr; gap: 48px; }
+      .sidebar { position: static; }
+      .archetypes { grid-template-columns: 1fr; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .demo-item--full { max-width: 100%; }
+      .img-grid--4 { grid-template-columns: repeat(2, 1fr); }
+      .type-specimens { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+      .nav__links { gap: 20px; }
+      .img-grid--3 { grid-template-columns: 1fr 1fr; }
+      .img-grid--2 { grid-template-columns: 1fr; }
+      .type-specimens { grid-template-columns: 1fr; }
+      .palette { height: 80px; }
+    }
+
+    /* ── SURVEY DASHBOARD ── */
+    .survey-dashboard {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+
+    /* Stat row */
+    .survey-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+    }
+    .survey-stat {
+      padding: 28px 24px;
+      border-right: 1px solid var(--divider);
+    }
+    .survey-stat:last-child { border-right: none; }
+    .survey-stat__num {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      max-width: none;
+    }
+    .survey-stat__unit {
+      font-size: 0.75em;
+      color: var(--cyan);
+    }
+    .survey-stat__label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 160px;
+    }
+
+    /* Chart row */
+    .survey-charts {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      background: var(--bg);
+    }
+    .survey-chart-block {
+      padding: 28px 24px;
+      border-right: 1px solid var(--divider);
+      border-top: 2px solid var(--divider);
+    }
+    .survey-chart-block:last-child { border-right: none; }
+    .survey-chart__title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      max-width: none;
+      white-space: nowrap;
+    }
+    .survey-chart__sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: none;
+    }
+
+    /* Bar chart */
+    .survey-bar-chart { display: flex; flex-direction: column; gap: 18px; }
+    .sbc-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+    .sbc-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 80px;
+      text-align: right;
+      line-height: 1;
+      margin: 0;
+    }
+    .sbc-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 30px;
+      line-height: 1;
+      margin-left: 6px;
+    }
+    .sbc-track {
+      flex: 1;
+      background: var(--surface);
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .sbc-fill {
+      height: 100%;
+      width: var(--pct);
+      border-radius: 4px;
+      animation: barGrow 600ms cubic-bezier(0.25,0.46,0.45,0.94) both;
+      animation-delay: 200ms;
+    }
+    @keyframes barGrow {
+      from { width: 0; }
+      to   { width: var(--pct); }
+    }
+    .sbc-fill--cyan    { background: var(--cyan); }
+    .sbc-fill--magenta { background: var(--magenta); }
+
+    /* Donut */
+    .survey-donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .survey-donut-wrap canvas { flex-shrink: 0; }
+    .survey-donut-legend { display: flex; flex-direction: column; gap: 6px; }
+    .sdl-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sdl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sdl-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Quote callout */
+    .survey-quote {
+      padding: 28px 32px;
+      background: var(--surface);
+      border-top: 2px solid var(--divider);
+    }
+    .survey-quote__question {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      max-width: none;
+    }
+    .survey-quote__text {
+      font-family: var(--serif);
+      font-size: clamp(15px, 2vw, 18px);
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+      max-width: 70ch;
+    }
+    .survey-quote__attr {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      max-width: none;
+    }
+
+    @media (max-width: 900px) {
+      .survey-stats { grid-template-columns: 1fr; }
+      .survey-stat { border-right: none; border-bottom: 1px solid var(--divider); }
+      .survey-stat:last-child { border-bottom: none; }
+      .survey-charts { grid-template-columns: 1fr; }
+      .survey-chart-block { border-right: none; }
+      .survey-donut-wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" id="nav" aria-label="Site navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Ryan Wood<span>.</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">dark</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="project-hero__inner">
+      <a href="index.html" class="project-hero__back">Back to work</a>
+      <p class="project-hero__label">UI/UX Design</p>
+      <h1 class="project-hero__title">
+        Conscious <em>Closet</em><span class="project-hero__period">.</span>
+      </h1>
+      <p class="project-hero__intro">An app to help people curb their overconsumption of clothing, by helping them fall back in love with what they already own.</p>
+      <div class="project-hero__tags">
+        <span class="tag tag--m">Design Lead</span>
+        <span class="tag tag--c">UX Research</span>
+        <span class="tag tag--y">4 Months</span>
+        <span class="tag tag--c">Personal Project</span>
+      </div>
+
+      <div class="project-hero__image">
+        <img
+          src="images/conscious_finals.webp"
+          alt="Four screens of the Conscious Closet app showing the digital closet, outfit generation, profile, and saved outfits views"
+          width="860"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="project-body" id="main-content">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Project details">
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Role</p>
+        <p class="sidebar__value">
+          Design Lead
+          <span>UX Research</span>
+          <span>UX Design</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Timeline</p>
+        <p class="sidebar__value">4 months</p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Tools</p>
+        <p class="sidebar__value">
+          Figma
+          <span>FigJam</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Collaborators</p>
+        <p class="sidebar__value">1</p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Type</p>
+        <p class="sidebar__value">Personal Project</p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Status</p>
+        <p class="sidebar__status">
+          <span class="sidebar__dot"></span>Prototype complete
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- CONCEPTION -->
+      <section aria-labelledby="conception-heading">
+        <h2 class="section-label"><span class="dot dot--cyan"></span>Initial Conception</h2>
+        <h3 id="conception-heading">The problem wasn't what people were buying. It was why.</h3>
+        <p>Most people who overbuy clothes aren't shopping because they need anything. They're shopping because they feel like they have nothing to wear, and that feeling is easier to act on than to question. The solutions that exist address the wrong moment: thrift apps and ethical brand directories help people buy better, but none of them interrupt the impulse before it becomes a purchase. What's actually missing is a clear picture of what someone already owns and the confidence that it's enough. I wanted to design for that gap, not the sustainable shopping experience, but the moment before someone opens a shopping app at all.</p>
+
+        <p><strong>The Goal</strong></p>
+        <p>To create an app that allows users to see the clothes they own at a glance, generate completely new outfits based on their style preferences, and save their favorite looks for later.</p>
+      </section>
+
+      <!-- RESEARCH -->
+      <section aria-labelledby="research-heading">
+        <h2 class="section-label"><span class="dot dot--magenta"></span>Research</h2>
+        <h3 id="research-heading">Why do people spend money on clothes they don't strictly need?</h3>
+        <p>17 responses. The data confirmed the core assumptions. A few responses pushed the thinking in directions the initial brief had not fully considered.</p>
+
+        <a
+          href="https://docs.google.com/forms/d/1fzP4OYs9BCyOfCQa78NdeEga1rxIjbHSHeT3aQUYcjI/viewanalytics"
+          class="survey-link"
+          target="_blank"
+          aria-label="View survey responses (opens in new tab)"
+        >View Survey Responses<span class="sr-only"> (opens in new tab)</span></a>
+
+        <!-- SURVEY DASHBOARD -->
+        <div class="survey-dashboard" aria-label="Survey data dashboard">
+
+          <!-- STAT ROW -->
+          <div class="survey-stats">
+            <div class="survey-stat">
+              <p class="survey-stat__num">76<span class="survey-stat__unit">%</span></p>
+              <p class="survey-stat__label">wear trendy items once or twice, then never again</p>
+            </div>
+            <div class="survey-stat">
+              <p class="survey-stat__num">82<span class="survey-stat__unit">%</span></p>
+              <p class="survey-stat__label">open to a platform that helps resist trend buying</p>
+            </div>
+            <div class="survey-stat">
+              <p class="survey-stat__num">69<span class="survey-stat__unit">%</span></p>
+              <p class="survey-stat__label">report regretting trend purchases at least sometimes</p>
+            </div>
+          </div>
+
+          <!-- CHART ROW -->
+          <div class="survey-charts">
+
+            <div class="survey-chart-block">
+              <p class="survey-chart__title">What drives purchases?</p>
+              <p class="survey-chart__sub">% of respondents selected each factor</p>
+              <div class="survey-bar-chart" role="list" aria-label="Purchase decision factors chart">
+                <div class="sbc-row" role="listitem">
+                  <div class="sbc-label">Price<span class="sbc-pct">88%</span></div>
+                  <div class="sbc-track"><div class="sbc-fill sbc-fill--cyan" style="--pct: 88%"></div></div>
+                </div>
+                <div class="sbc-row" role="listitem">
+                  <div class="sbc-label">Values<span class="sbc-pct">47%</span></div>
+                  <div class="sbc-track"><div class="sbc-fill sbc-fill--cyan" style="--pct: 47%"></div></div>
+                </div>
+                <div class="sbc-row" role="listitem">
+                  <div class="sbc-label">Brand<span class="sbc-pct">41%</span></div>
+                  <div class="sbc-track"><div class="sbc-fill sbc-fill--cyan" style="--pct: 41%"></div></div>
+                </div>
+                <div class="sbc-row" role="listitem">
+                  <div class="sbc-label">Trends<span class="sbc-pct">29%</span></div>
+                  <div class="sbc-track"><div class="sbc-fill sbc-fill--magenta" style="--pct: 29%"></div></div>
+                </div>
+                <div class="sbc-row" role="listitem">
+                  <div class="sbc-label">Impulse<span class="sbc-pct">29%</span></div>
+                  <div class="sbc-track"><div class="sbc-fill sbc-fill--magenta" style="--pct: 29%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="survey-chart-block">
+              <p class="survey-chart__title">Monthly clothing spend</p>
+              <p class="survey-chart__sub">Respondents skew toward extremes, very little or a lot</p>
+              <div class="survey-donut-wrap">
+                <canvas id="spendChart" width="90" height="90" aria-label="Monthly clothing spend donut chart" role="img"></canvas>
+                <div class="survey-donut-legend" role="list">
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:var(--cyan)"></span><span class="sdl-text">Under $10 &mdash; 35%</span></div>
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:#0088a8"></span><span class="sdl-text">$10&ndash;25 &mdash; 6%</span></div>
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:var(--magenta)"></span><span class="sdl-text">$25&ndash;50 &mdash; 6%</span></div>
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:#b00055"></span><span class="sdl-text">$50&ndash;75 &mdash; 12%</span></div>
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:var(--yellow)"></span><span class="sdl-text">$75&ndash;100 &mdash; 24%</span></div>
+                  <div class="sdl-item" role="listitem"><span class="sdl-dot" style="background:#b89600"></span><span class="sdl-text">$100+ &mdash; 18%</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- QUOTE CALLOUT -->
+          <div class="survey-quote" aria-label="Notable survey response">
+            <p class="survey-quote__question">So why do you actually buy?</p>
+            <p class="survey-quote__text">"Retail therapy, the lust for new clothes."</p>
+            <p class="survey-quote__attr">Survey respondent</p>
+          </div>
+
+        </div>
+
+        <h3 style="margin-top: 40px;">How might we?</h3>
+        <p>These questions helped pinpoint users' core needs and shaped the direction of the app's design.</p>
+        <ul class="hmw-list" role="list">
+          <li>Equip people with the ability to resist buying into the trends they see</li>
+          <li>Encourage the development of users' own personal style</li>
+          <li>Help users use the clothes they already own</li>
+          <li>Decrease the amount of waste created by fast fashion</li>
+        </ul>
+        <p style="margin-top: 20px;">The first question became the north star. The others were real concerns, but resisting the impulse was the root of the problem. Solve that and the rest followed naturally. Every core feature was designed to address that moment before someone opens a shopping app.</p>
+
+        <h3 style="margin-top: 40px;">User Archetypes</h3>
+        <p>After gathering survey feedback and defining how-might-we statements, two user archetypes emerged that shaped the design work that followed.</p>
+
+        <div class="archetypes">
+
+          <!-- Stress Shopper -->
+          <div class="archetype archetype--stress">
+            <svg class="archetype__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <!-- Shopping bag with a small lightning bolt - represents impulse buying -->
+              <rect x="14" y="24" width="36" height="28" rx="4" fill="#E8006F" fill-opacity="0.12" stroke="#E8006F" stroke-width="1.5"/>
+              <path d="M22 24V20a10 10 0 0 1 20 0v4" stroke="#E8006F" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M35 33l-5 7h4l-3 6" stroke="#E8006F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="archetype__name">The Stress Shopper</p>
+            <p class="archetype__section-title">Behavior</p>
+            <ul>
+              <li>Purchases clothing impulsively during stressful periods</li>
+              <li>Accumulates a large number of unworn items</li>
+              <li>Experiences regret after shopping but struggles to break the cycle</li>
+            </ul>
+            <p class="archetype__section-title">Needs</p>
+            <ul>
+              <li>Healthy alternatives to manage emotional triggers</li>
+              <li>Tools to monitor and limit spending on non-essentials</li>
+              <li>Ways to feel satisfied with their current wardrobe</li>
+            </ul>
+          </div>
+
+          <!-- Conscious Buyer -->
+          <div class="archetype archetype--conscious">
+            <svg class="archetype__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <!-- Hanger with a leaf - represents conscious/sustainable dressing -->
+              <path d="M32 14a6 6 0 0 1 6 6c0 3-2 5-6 6L14 38h36" stroke="#00B8D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 26v-6" stroke="#00B8D9" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M38 18c2-3 6-4 8-2s0 6-3 7c-2 1-5 0-5-3z" fill="#00B8D9" fill-opacity="0.18" stroke="#00B8D9" stroke-width="1.2"/>
+            </svg>
+            <p class="archetype__name">The Conscious Buyer</p>
+            <p class="archetype__section-title">Behavior</p>
+            <ul>
+              <li>Prioritizes restyling existing clothing to minimize waste</li>
+              <li>Shops at thrift stores or sustainable brands when needed</li>
+              <li>Actively seeks inspiration to reinvent their current wardrobe</li>
+            </ul>
+            <p class="archetype__section-title">Core Needs</p>
+            <ul>
+              <li>Tips for maintaining a sustainable wardrobe</li>
+              <li>Tools for creating new outfits from existing clothes</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- EXECUTION -->
+      <section aria-labelledby="execution-heading">
+        <h2 class="section-label"><span class="dot dot--yellow"></span>Execution</h2>
+        <p>I led all UX research, information architecture, and high-fidelity UI design. My collaborator contributed the custom icon set and the shopping plugin concept.</p>
+        <h3 id="execution-heading">Low-Fidelity Mockups</h3>
+        <p>The transition from research to lo-fi design led to choosing an app format for its high frequency of use. The focus was on immediate outfit creation. No bookmarking, no load screens. Pick up the app and have a new outfit in seconds.</p>
+
+        <div class="img-grid img-grid--3" role="list">
+          <div role="listitem">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/65ba879812e0f11fb3a0cc78/78b56f4c-a492-4a07-8f5e-7df4173ef960/quiz.png"
+              alt="Lo-fi wireframe of the onboarding style quiz screen"
+            />
+          </div>
+          <div role="listitem">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/65ba879812e0f11fb3a0cc78/b685448c-af30-4ab0-9a0c-cd3b770b1d7b/home.png"
+              alt="Lo-fi wireframe of the home screen"
+            />
+          </div>
+          <div role="listitem">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/65ba879812e0f11fb3a0cc78/cea1bde3-617d-40fc-a773-8b0b9643742f/digital+closet.png"
+              alt="Lo-fi wireframe of the digital closet screen"
+            />
+          </div>
+        </div>
+
+        <p style="margin-top: 28px;"><strong>Lo-Fi Takeaways</strong></p>
+        <ol class="ol--numbered">
+          <li><span>The card style of the onboarding quiz proved unnecessarily confusing. In testing sessions, users repeatedly paused and second-guessed their selections, breaking the flow before the app had even started.</span></li>
+          <li><span>Eliminating the separate home screen and guiding users directly into the closet proved more effective. A dedicated home screen added a layer of navigation without serving any real purpose. The closet was the destination every time.</span></li>
+          <li><span>Custom icons became a necessity for closet navigation. Users brought up the photography requirement as a concern early on, flagging it as too much friction to make the app part of a daily routine.</span></li>
+        </ol>
+      </section>
+
+      <!-- UI & VISUAL DESIGN -->
+      <section aria-labelledby="visual-heading">
+        <h2 class="section-label"><span class="dot dot--cyan"></span>UI &amp; Visual Design</h2>
+        <h3 id="visual-heading">Building a cohesive visual system.</h3>
+        <p>For the high-fidelity transition, I built a visual identity around warmth and personality. Soft rounded edges, a gentle palette, and Manrope chosen for its clarity on small screens.</p>
+
+        <!-- TYPOGRAPHY -->
+        <div class="vs-block">
+          <p class="vs-label">Typeface</p>
+          <p class="vs-sublabel">Manrope</p>
+
+          <div class="type-specimens" role="list">
+
+            <div class="type-specimen" role="listitem">
+              <div class="type-specimen__display">
+                <p class="type-specimen__big" style="font-weight: 700;">Aa</p>
+                <p class="type-specimen__alpha" style="font-weight: 700;">ABCDEFGH<br>abcdefgh<br>0123456789</p>
+              </div>
+              <div class="type-specimen__footer">
+                <p class="type-specimen__weight" style="font-weight: 700;">Bold</p>
+                <p class="type-specimen__num">700</p>
+              </div>
+            </div>
+
+            <div class="type-specimen" role="listitem">
+              <div class="type-specimen__display">
+                <p class="type-specimen__big" style="font-weight: 500;">Aa</p>
+                <p class="type-specimen__alpha" style="font-weight: 500;">ABCDEFGH<br>abcdefgh<br>0123456789</p>
+              </div>
+              <div class="type-specimen__footer">
+                <p class="type-specimen__weight" style="font-weight: 500;">Medium</p>
+                <p class="type-specimen__num">500</p>
+              </div>
+            </div>
+
+            <div class="type-specimen" role="listitem">
+              <div class="type-specimen__display">
+                <p class="type-specimen__big" style="font-weight: 400;">Aa</p>
+                <p class="type-specimen__alpha" style="font-weight: 400;">ABCDEFGH<br>abcdefgh<br>0123456789</p>
+              </div>
+              <div class="type-specimen__footer">
+                <p class="type-specimen__weight" style="font-weight: 400;">Regular</p>
+                <p class="type-specimen__num">400</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COLOR PALETTE -->
+        <div class="vs-block">
+          <p class="vs-label">Color Palette</p>
+          <p class="vs-sublabel">Creams, pinks, and pastel reds</p>
+
+          <div class="palette" role="list" aria-label="Conscious Closet color palette">
+
+            <div class="palette__swatch palette__swatch--wide" role="listitem" style="background: #FDF6F0;">
+              <div class="palette__swatch-inner">
+                <p class="palette__name">Cream</p>
+                <p class="palette__hex">#FDF6F0</p>
+              </div>
+            </div>
+
+            <div class="palette__swatch palette__swatch--wide" role="listitem" style="background: #F9E4E4;">
+              <div class="palette__swatch-inner">
+                <p class="palette__name">Blush</p>
+                <p class="palette__hex">#F9E4E4</p>
+              </div>
+            </div>
+
+            <div class="palette__swatch palette__swatch--wide" role="listitem" style="background: #EDA5A5;">
+              <div class="palette__swatch-inner palette__swatch-inner--dark">
+                <p class="palette__name">Rose</p>
+                <p class="palette__hex">#EDA5A5</p>
+              </div>
+            </div>
+
+            <div class="palette__swatch palette__swatch--narrow" role="listitem" style="background: #C94040;">
+              <div class="palette__swatch-inner palette__swatch-inner--dark">
+                <p class="palette__name">Red</p>
+                <p class="palette__hex">#C94040</p>
+              </div>
+            </div>
+
+            <div class="palette__swatch palette__swatch--narrow" role="listitem" style="background: #2B2B2B;">
+              <div class="palette__swatch-inner palette__swatch-inner--light">
+                <p class="palette__name">Ink</p>
+                <p class="palette__hex">#2B2B2B</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CTA BUTTONS -->
+        <div class="vs-block">
+          <p class="vs-label">Components</p>
+          <p class="vs-sublabel">Selection tags, tap to toggle</p>
+
+          <div class="cc-tags" role="group" aria-label="Example style preference tags">
+            <button class="cc-tag" aria-pressed="false">Minimalist</button>
+            <button class="cc-tag cc-tag--selected" aria-pressed="true">Vintage</button>
+            <button class="cc-tag" aria-pressed="false">Streetwear</button>
+            <button class="cc-tag cc-tag--selected" aria-pressed="true">Coastal</button>
+            <button class="cc-tag" aria-pressed="false">Business Casual</button>
+            <button class="cc-tag" aria-pressed="false">Cottagecore</button>
+            <button class="cc-tag cc-tag--selected" aria-pressed="true">Y2K</button>
+            <button class="cc-tag" aria-pressed="false">Athleisure</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- HIGH-FIDELITY DEMOS -->
+      <section aria-labelledby="hifi-heading">
+        <h2 class="section-label"><span class="dot dot--magenta"></span>High-Fidelity Testing</h2>
+        <h3 id="hifi-heading">The app in action.</h3>
+        <p>The defining decision in the hi-fi phase was tone. The visual system needed to feel playful, warm, and rounded. Something you would actually want to open, not something that felt like admin. A palette of creams, pinks, and pastel reds with Manrope as the typeface and soft rounded edges throughout gave the app a personality that matched the behaviour it was trying to encourage: a gentler, more considered relationship with your wardrobe.</p>
+        <p>The prototype was built to walk through the full core loop: viewing your digital closet, adding new pieces both manually and by scanning a tag, and generating new outfits from what you already own. Testing surfaced one thing worth noting: users responded especially well to the saved outfits tab, appreciating the ability to revisit past looks they had already put together.</p>
+
+        <div class="demo-grid">
+
+          <div class="demo-item">
+            <p class="demo-item__label">Onboarding</p>
+              <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+                <iframe
+                  src="https://player.vimeo.com/video/1175749492?dnt=1"
+                  width="100%"
+                  style="display:block;aspect-ratio:9/16;border:0;"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Onboarding quiz flow: the app learns your style preferences to generate personalized outfit recommendations"
+                ></iframe>
+              </div>
+            <p class="demo-item__desc">The onboarding quiz helps the app understand your style. Preferences can be updated anytime in the profile tab.</p>
+          </div>
+
+          <div class="demo-item">
+            <p class="demo-item__label">Outfit Generation</p>
+              <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+                <iframe
+                  src="https://player.vimeo.com/video/1175749458?dnt=1"
+                  width="100%"
+                  style="display:block;aspect-ratio:9/16;border:0;"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Outfit generation feature: the app assembles outfits from your digital closet, letting you lock pieces and regenerate alternatives"
+                ></iframe>
+              </div>
+            <p class="demo-item__desc">The app assembles outfits from your digital closet. Lock a piece you love, regenerate the rest, or save the whole look for later.</p>
+          </div>
+
+          <div class="demo-item">
+            <p class="demo-item__label">Adding a Piece: Automatic</p>
+            <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+                <iframe
+                  src="https://player.vimeo.com/video/1175749438?dnt=1"
+                  width="100%"
+                  style="display:block;aspect-ratio:9/16;border:0;"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Automatic clothing addition: scanning a tag to automatically populate item details"
+                ></iframe>
+              </div>
+            <p class="demo-item__desc">Scan a clothing tag and the app automatically pulls in descriptors. Just verify and confirm to add it to your closet.</p>
+          </div>
+
+          <div class="demo-item">
+            <p class="demo-item__label">Adding a Piece: Manual</p>
+              <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+                <iframe
+                  src="https://player.vimeo.com/video/1175749482?dnt=1"
+                  width="100%"
+                  style="display:block;aspect-ratio:9/16;border:0;"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Manual clothing addition: selecting type, style, size, and color to add an item to your digital closet"
+                ></iframe>
+              </div>
+            <p class="demo-item__desc">For items without scannable tags, manually select the type, style, size, and color. All details are stored and searchable later.</p>
+          </div>
+
+          <div class="demo-item demo-item--full">
+            <p class="demo-item__label">Saved &amp; Profile Tab</p>
+            <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+                <iframe
+                  src="https://player.vimeo.com/video/1175749502?dnt=1"
+                  width="100%"
+                  style="display:block;aspect-ratio:9/16;border:0;"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Saved outfits and profile tab: viewing and managing saved looks and editing style preferences"
+                ></iframe>
+              </div>
+            <p class="demo-item__desc">Saved looks are always one tap away. The profile tab also shows wardrobe stats and lets you fine-tune your style preferences at any time.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- REFLECTION -->
+      <section aria-labelledby="reflection-heading">
+        <h2 class="section-label"><span class="dot dot--yellow"></span>Reflection</h2>
+        <h3 id="reflection-heading">What this project taught me.</h3>
+        <p>Conscious Closet never shipped, and that's part of what makes it worth reflecting on. A complete design cycle, from research through polished prototype, teaches you things that shipping on time sometimes skips. Three of them stuck with me.</p>
+
+        <div class="takeaways" style="margin-top: 32px;">
+          <div class="takeaway">
+            <p class="takeaway__title">Research Shapes Everything</p>
+            <p class="takeaway__desc">The survey and archetype work were the foundation the whole design rested on. Skipping or rushing that phase would have produced a much weaker product.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Lo-Fi Testing Saves Hi-Fi Rework</p>
+            <p class="takeaway__desc">Several assumptions that seemed solid, including the quiz card UI and a dedicated home screen, fell apart quickly in lo-fi testing. Catching those early saved significant time in the high-fidelity phase.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">The Gap Between Prototype and Product</p>
+            <p class="takeaway__desc">Getting a prototype to feel polished and real is one thing. The leap to a shippable product, covering engineering, infrastructure, and edge cases, is another entirely. This project deepened my respect for that gap.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 40px;"><strong>Future Improvements</strong></p>
+        <ol class="ol--numbered">
+          <li><span>Enhance clothing representation for better outfit visualization.</span></li>
+          <li><span>Improve the flow for manually adding pieces.</span></li>
+          <li><span>Expand functionality with a shopping plug-in that interrupts the impulse to buy before it becomes a purchase.</span></li>
+        </ol>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /project-body -->
+
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;" onclick="(function(){var p=['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];var e=document.getElementById('footer-made');var i=((e.dataset.idx|0)+1)%p.length;e.dataset.idx=i;e.innerHTML=p[i]+' &middot; ryan wood &middot; austin, tx';})()">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/cdn-cgi/l/email-protection#4e3c372f203921212a0e2b362f233e222b602d2123">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      labels.forEach(function(el) { el.classList.add('animate'); });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+
+    // Dark mode
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) {
+        document.body.classList.add('dark');
+        document.body.classList.remove('light');
+        btn.textContent = 'light';
+      } else {
+        document.body.classList.add('light');
+        document.body.classList.remove('dark');
+        btn.textContent = 'dark';
+      }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) {
+            document.body.classList.add('dark');
+            document.body.classList.remove('light');
+            btn.textContent = 'light';
+          } else {
+            document.body.classList.add('light');
+                      document.body.classList.remove('dark');
+            btn.textContent = 'dark';
+          }
+        }
+      });
+    })();
+
+
+    // Spend donut chart
+    (function() {
+      var canvas = document.getElementById('spendChart');
+      if (!canvas) return;
+      var isDark = document.body.classList.contains('dark') ||
+        (!document.body.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: ['Under $10', '$10-25', '$25-50', '$50-75', '$75-100', '$100+'],
+          datasets: [{
+            data: [35, 6, 6, 12, 24, 18],
+            backgroundColor: ['#00B8D9', '#0088a8', '#E8006F', '#b00055', '#FFD600', '#b89600'],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          cutout: '68%',
+          plugins: { legend: { display: false }, tooltip: {
+            callbacks: { label: function(ctx) { return ctx.label + ': ' + ctx.raw + '%'; } }
+          }},
+          animation: { animateRotate: true, duration: 800 }
+        }
+      });
+    })();
+
+    // CC tag toggle
+    document.querySelectorAll('.cc-tag').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var pressed = this.getAttribute('aria-pressed') === 'true';
+        this.setAttribute('aria-pressed', String(!pressed));
+        this.classList.toggle('cc-tag--selected', !pressed);
+      });
+    });
+  </script>
+
+</body>
+</html>

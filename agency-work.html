@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency Work — Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--magenta); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--cyan);
+      color: #003d4a;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ── HERO BLOCK ── */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←';
+      font-size: 14px;
+      transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--cyan);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__title em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .project-hero__period { color: var(--cyan); }
+
+    .project-hero__intro {
+      margin-top: 32px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.75;
+    }
+
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--c:hover { background: var(--cyan);    border-color: var(--cyan);    color: #003d4a; }
+    .tag--m:hover { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .tag--y:hover { background: var(--yellow);  border-color: var(--yellow);  color: #4a3a00; }
+
+    .tag--nda-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .tag--nda-wrap .tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--text-primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      font-family: var(--sans);
+    }
+    .tag--nda-wrap .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--text-primary);
+    }
+    .tag--nda-wrap:hover .tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    body.dark .tag--nda-wrap .tooltip {
+      background: #F5F5F5;
+      color: #111;
+    }
+    body.dark .tag--nda-wrap .tooltip::after {
+      border-top-color: #F5F5F5;
+    }
+    /* ── MAIN CONTENT ── */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .sidebar__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label.animate {
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.animate.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--cyan    { background: var(--cyan); }
+    .dot--magenta { background: var(--magenta); }
+    .dot--yellow  { background: var(--yellow); }
+
+    .content h2:not(.section-label) {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content h2.section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: normal;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 70ch;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Numbered list */
+    .content ol {
+      list-style: none;
+      margin-top: 8px;
+      max-width: 70ch;
+    }
+    .content ol li {
+      display: block;
+      margin-bottom: 20px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 16px;
+      border-left: 2px solid var(--divider);
+    }
+    .content ol li strong { color: var(--text-primary); }
+
+    /* Numbered list — challenges only */
+    .ol--numbered {
+      counter-reset: item;
+    }
+    .content .ol--numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      padding-left: 0;
+      border-left: none;
+      margin-bottom: 28px;
+      align-items: start;
+    }
+    .content .ol--numbered li::before {
+      content: counter(item);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #888888;
+      line-height: 1.5;
+    }
+
+    /* Year callout */
+    .year-block {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+    .year-block:last-child { margin-bottom: 0; }
+    .year-block__heading {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-primary);
+    }
+    .year-block__heading .year-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* Takeaway cards */
+    .takeaways {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .takeaway {
+      border-left: 3px solid var(--divider);
+      padding: 16px 20px;
+      transition: border-color 200ms ease;
+    }
+    .takeaway:nth-child(1) { border-color: var(--cyan); }
+    .takeaway:nth-child(2) { border-color: var(--magenta); }
+    .takeaway:nth-child(3) { border-color: var(--yellow); }
+    .takeaway__title {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 6px;
+      max-width: 70ch;
+    }
+    .takeaway__desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+      max-width: 70ch;
+    }
+
+    /* ── CTA SECTION ── */
+    .content section:last-child p {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+    .content section:last-child a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+    .content section:last-child a:hover {
+      color: var(--cyan);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--cyan); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--cyan); }
+    .footer__links a:nth-child(2)::after { background: var(--magenta); }
+    .footer__links a:nth-child(3)::after { background: var(--yellow); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* ── DARK MODE (system preference + manual override) ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #999999;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .nav__logo span { color: var(--cyan); }
+      body:not(.light) .footer__cta .line2 { color: var(--magenta); }
+      body:not(.light) .btn--primary { background: var(--cyan); color: #111; }
+      body:not(.light) .btn--primary:hover { background: #00d4f5; }
+      body:not(.light) .btn--ghost { border-color: #333; }
+      body:not(.light) .btn--ghost:hover { border-color: var(--magenta); color: var(--text-primary); }
+      body:not(.light) .award__badge--gold { background: #2a2000; color: var(--yellow); }
+      body:not(.light) .reading-badge { background: #1a1a1a; border-color: #333; }
+      body:not(.light) .booklist { background: #1a1a1a; border: 1px solid #2a2a2a; }
+      body:not(.light) .booklist::after { border-top-color: #1a1a1a; }
+      body:not(.light) .tag--nda-wrap .tooltip { background: #F5F5F5; color: #111; }
+      body:not(.light) .tag--nda-wrap .tooltip::after { border-top-color: #F5F5F5; }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #999999;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .nav__logo span { color: var(--cyan); }
+    body.dark .footer__cta .line2 { color: var(--magenta); }
+    body.dark .btn--primary { background: var(--cyan); color: #111; }
+    body.dark .btn--primary:hover { background: #00d4f5; }
+    body.dark .btn--ghost { border-color: #333; }
+    body.dark .btn--ghost:hover { border-color: var(--magenta); color: var(--text-primary); }
+    body.dark .award__badge--gold { background: #2a2000; color: var(--yellow); }
+    body.dark .reading-badge { background: #1a1a1a; border-color: #333; }
+    body.dark .booklist { background: #1a1a1a; border: 1px solid #2a2a2a; }
+    body.dark .booklist::after { border-top-color: #1a1a1a; }
+    body.dark .tag--nda-wrap .tooltip { background: #F5F5F5; color: #111; }
+    body.dark .tag--nda-wrap .tooltip::after { border-top-color: #F5F5F5; }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--magenta); }
+    body.light .footer__cta .line2 { color: var(--cyan); }
+    body { transition: background 250ms ease, color 250ms ease; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .project-body { grid-template-columns: 1fr; gap: 48px; }
+      .sidebar { position: static; }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+      .nav__links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Ryan Wood<span>.</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle">dark</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="project-hero__inner">
+      <a href="index.html" class="project-hero__back">Back to work</a>
+      <p class="project-hero__label">Agency Work</p>
+      <h1 class="project-hero__title">
+        Design Lead at <em>Huge</em><span class="project-hero__period">.</span>
+      </h1>
+      <p class="project-hero__intro">Recurring contract designer at Huge, building an interactive OS prototype for a Fortune 5 company — empowering tens of thousands of employees to deliver better customer service while reducing operational costs.</p>
+      <div class="project-hero__tags">
+        <span class="tag--nda-wrap">
+          <span class="tag tag--c">Under NDA</span>
+          <span class="tooltip">Trust me, it's good.</span>
+        </span>
+        <span class="tag tag--m">Design Lead</span>
+        <span class="tag tag--y">2024 + 2025</span>
+        <span class="tag tag--c">Recurring Contract</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="project-body" id="main-content">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Role</p>
+        <p class="sidebar__value">
+          Design Lead
+          <span>Production Designer (2024)</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Timeline</p>
+        <p class="sidebar__value">
+          2 months
+          <span>Recurring annually</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Tools</p>
+        <p class="sidebar__value">
+          Internal Prototyping Tool
+          <span>Adobe Photoshop</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Client</p>
+        <p class="sidebar__value">
+          Fortune 5 Company
+          <span>Details under NDA</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Status</p>
+        <p class="sidebar__status">
+          <span class="sidebar__dot"></span>Active deployment
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <section>
+        <p class="section-label"><span class="dot dot--cyan"></span>The Problem</p>
+        <h2>Tight deadlines. A moving target. Real stakes.</h2>
+        <p>Every year, ahead of a major international product launch, the client needs a fully operational prototype that replicates a mobile OS for internal tech support use. Staff use it in place of the physical device to walk customers through issues in real time.</p>
+        <p>The catch: the OS is still in beta during development, which means the target is moving the entire time. This requires tight communication and precise execution to maintain quality across every iteration.</p>
+      </section>
+
+      <section>
+        <p class="section-label"><span class="dot dot--magenta"></span>Challenges</p>
+        <h2>Three things that made this hard.</h2>
+        <ol class="ol--numbered">
+          <li><span><strong>Real-Time Adjustments</strong> Continuously adapted to changes in a Beta operating system, requiring rapid iteration while maintaining design quality.</span></li>
+          <li><span><strong>High-Volume Design Work</strong> Managed a large volume of design tasks in a fast-paced, high-pressure environment, balancing efficiency with precision to meet deadlines.</span></li>
+          <li><span><strong>Multilingual Development</strong> Delivered the internal client tool in four languages, requiring careful attention to detail to ensure accuracy and consistency across all versions.</span></li>
+        </ol>
+      </section>
+
+      <section>
+        <p class="section-label"><span class="dot dot--cyan"></span>Year by Year</p>
+        <h2>Two years. Two very different roles.</h2>
+
+        <div class="year-block">
+          <h3 class="year-block__heading">
+            <span class="year-dot" style="background:var(--cyan)"></span>
+            2025
+          </h3>
+          <p>Came back as Design Lead and started by teaching the automated workflow to the full team. Once everyone was running it, the pace across the board was noticeably faster. That freed me to move into compilation and lead responsibilities earlier than expected.</p>
+          <p>Midway through, two of the other design leads dropped off the project. I absorbed their work, kept QA moving, and served as the primary point of contact with the client. We finished on time, ahead of the previous year's timeline.</p>
+        </div>
+
+        <div class="year-block">
+          <h3 class="year-block__heading">
+            <span class="year-dot" style="background:var(--magenta)"></span>
+            2024
+          </h3>
+          <p>The work was tedious by nature — building prototype screens meant constant screenshotting and manual stitching, repeated across hundreds of states. Early on I started looking for a better way and found a set of Photoshop scripts that automated the repetitive parts entirely. Once the workflow was dialed in, I was days ahead of schedule and the output was more consistent too.</p>
+          <p>That efficiency created room to absorb extra work from teammates and keep the team on track. At the end of the project, the leads asked me to come back the following year, this time as Design Lead, and to bring the workflow with me.</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-label"><span class="dot dot--yellow"></span>Results</p>
+        <h2>Can't show it. But it's working.</h2>
+        <p>The tool has been in active deployment since launch. Project managers on both the Huge and client sides noted the quality and pace of delivery.</p>
+        <p>On the ground, it does what it was built to do: support staff can walk a customer through a device issue without needing the physical hardware in front of them. That's the outcome.</p>
+        <p><strong>What I'd do differently:</strong> The workflow handoff in 2025 went well overall, but I underestimated the onboarding curve. There was some initial confusion that required one-on-one follow-up with a few team members. I saw it coming and didn't do enough about it. Next time I'd build a proper onboarding session before anyone touches the workflow — not a quick demo, an actual walkthrough with time to ask questions.</p>
+      </section>
+
+      <section>
+        <p class="section-label"><span class="dot dot--magenta"></span>Takeaways</p>
+        <h2>What this taught me.</h2>
+        <div class="takeaways">
+          <div class="takeaway">
+            <p class="takeaway__title">Anticipating Mistakes</p>
+            <p class="takeaway__desc">You can't assume people know how or when to do something. Being a leader means spotting where things are likely to go wrong and preemptively guiding the team.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Thriving in Fast-Paced Environments</p>
+            <p class="takeaway__desc">Both years confirmed something I already suspected: I do my best work when the pace is high and the stakes are real. Tight timelines don't drain me. They focus me.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Resilience Under Pressure</p>
+            <p class="takeaway__desc">Things will inevitably go wrong. When two design leads left mid-project, I was able to regroup, refocus, and keep the project moving forward without losing momentum.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p>This project is under NDA, but I'm happy to walk through it in more detail. <a href="/cdn-cgi/l/email-protection#cebca6b9a1a1aafeff8ea9a3afa7a2e0ada1a3">Get in touch.</a></p>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /project-body -->
+
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;" onclick="(function(){var p=['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];var e=document.getElementById('footer-made');var i=((e.dataset.idx|0)+1)%p.length;e.dataset.idx=i;e.innerHTML=p[i]+' &middot; ryan wood &middot; austin, tx';})()">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links">
+          <a href="/cdn-cgi/l/email-protection#cebca6b9a1a1aafeff8ea9a3afa7a2e0ada1a3">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      labels.forEach(function(el) { el.classList.add('animate'); });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+    // System theme detection + manual override
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) { document.body.classList.add('dark'); document.body.classList.remove('light'); btn.textContent = 'light'; }
+      else { document.body.classList.add('light'); document.body.classList.remove('dark'); btn.textContent = 'dark'; }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) { document.body.classList.add('dark'); document.body.classList.remove('light'); btn.textContent = 'light'; }
+          else { document.body.classList.add('light'); document.body.classList.remove('dark'); btn.textContent = 'dark'; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

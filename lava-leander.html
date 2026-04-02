@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAVA Leander | Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      --lava-maroon: #4c1514;
+      --lava-dark:   #2d2b2b;
+      --accent-1: #4c1514;
+      --accent-2: #2d2b2b;
+      --accent-3: #7a2423;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --prose-max: 70ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 250ms ease, color 250ms ease;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--accent-1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent-1);
+      outline-offset: 2px;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo {
+      font-family: var(--serif); font-size: 17px; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--text-primary);
+      background: none; border: none; padding: 0; cursor: pointer;
+    }
+    .nav__logo span { color: var(--accent-1); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: #00B8D9; transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: #E8006F; }
+    .nav__links li:nth-child(3) a::after { background: #FFD600; }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+
+    /* ── HERO (full-bleed night shot) ── */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__image {
+      margin-top: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 860px;
+      border: 1px solid var(--divider);
+    }
+    .project-hero__image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←'; font-size: 14px; transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px;
+      background: var(--accent-1);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__period { color: var(--accent-1); }
+    .project-hero__intro {
+      margin-top: 28px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      line-height: 1.75;
+    }
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--m:hover { background: var(--accent-1); border-color: var(--accent-1); color: #fff; }
+    .tag--y:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+    .tag--c:hover { background: var(--accent-3); border-color: var(--accent-3); color: #fff; }
+
+    /* ── BODY LAYOUT ── */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none; margin-bottom: 0; padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .sidebar__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80; flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none; margin-bottom: 0; padding-bottom: 0;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.visible { opacity: 1; transform: translateY(0); }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--cyan    { background: var(--accent-3); }
+    .dot--magenta { background: var(--accent-1); }
+    .dot--yellow  { background: var(--accent-2); }
+
+    .content h3 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: var(--prose-max);
+    }
+    .content p:last-child { margin-bottom: 0; }
+
+    /* ── CONCEPT SPLIT: mark on light / dark ── */
+    .concept-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 36px;
+      border: 1px solid var(--divider);
+    }
+    .concept-split__pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 40px;
+    }
+    .concept-split__pane--light {
+      background: #FAFAFA;
+    }
+    .concept-split__pane--dark {
+      background: var(--lava-maroon);
+    }
+    .concept-split__pane img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+    }
+
+    /* ── PROCESS GRID ── */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .process-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .process-item img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      object-fit: cover;
+    }
+    /* Refinement grid — uniform height, white padding, contain */
+    .process-grid--refinement .process-item img {
+      height: 240px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 24px;
+    }
+    .process-item__caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .process-item__caption strong {
+      display: block;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* ── SINGLE-ITEM PROCESS GRID ── */
+    .process-grid--2 {
+      grid-template-columns: 1fr;
+    }
+    .process-grid--2 .process-item img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 24px;
+    }
+
+    /* ── FULL-WIDTH PROCESS IMAGE ── */
+    .process-full {
+      margin-top: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+    }
+    .process-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .process-full__caption {
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--divider);
+      line-height: 1.5;
+    }
+    .process-full__caption strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ── LOGO SYSTEM GRID ── */
+    .system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .system-item {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .system-item__swatch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+    .system-item__swatch--white  { background: #FFFFFF; }
+    .system-item__swatch--light  { background: #F5F5F5; }
+    .system-item__swatch--black  { background: #000000; }
+    .system-item__swatch--maroon { background: var(--lava-maroon); }
+
+    .system-item__swatch img {
+      width: 80%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+
+    /* ── PALETTE ── */
+    .palette {
+      display: flex;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      margin-top: 28px;
+    }
+    .palette__swatch {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      transition: flex 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      flex: 1;
+    }
+    .palette:hover .palette__swatch { flex: 1; }
+    .palette:hover .palette__swatch:hover { flex: 2; }
+    .palette__swatch-inner {
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .palette__name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .palette__hex {
+      font-size: 11px;
+      font-weight: 400;
+      font-family: monospace;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease 40ms, transform 200ms ease 40ms;
+    }
+    .palette__swatch-inner--light .palette__name,
+    .palette__swatch-inner--light .palette__hex { color: #fff; }
+    .palette__swatch-inner--dark .palette__name,
+    .palette__swatch-inner--dark .palette__hex { color: rgba(0,0,0,0.6); }
+    .palette:hover .palette__swatch:hover .palette__name,
+    .palette:hover .palette__swatch:hover .palette__hex {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── IN THE WORLD PHOTOS ── */
+    .world-hero {
+      margin-top: 32px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .world-hero img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+    .world-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .world-grid__item {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .world-grid__item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── REFLECTION TAKEAWAYS ── */
+    .takeaways {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .takeaway {
+      padding: 24px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent-1);
+    }
+    .takeaway__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .takeaway__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 0;
+      max-width: none;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 40px;
+      color: var(--text-primary);
+    }
+    .footer__cta .line2 { color: var(--accent-1); font-style: italic; }
+    .footer__meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary);
+      transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0;
+      width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--accent-1); }
+    .footer__links a:nth-child(2)::after { background: var(--accent-2); }
+    .footer__links a:nth-child(3)::after { background: var(--accent-3); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* ── DARK MODE ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .concept-split__pane--light { background: #1e1e1e; }
+      body:not(.light) .nav__logo span { color: var(--accent-3); }
+      body:not(.light) .footer__cta .line2 { color: var(--accent-1); }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .concept-split__pane--light { background: #1e1e1e; }
+    body.dark .nav__logo span { color: var(--accent-3); }
+    body.dark .footer__cta .line2 { color: var(--accent-1); }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--accent-1); }
+    body.light .footer__cta .line2 { color: var(--accent-3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .project-body {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .sidebar { position: static; }
+      :root { --pad-x: 20px; }
+    }
+    @media (max-width: 768px) {
+      .system-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .world-grid { grid-template-columns: 1fr; }
+      .concept-split { grid-template-columns: 1fr; }
+      .nav__links { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .system-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Site navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Ryan Wood<span id="logo-dot">.</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">dark</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <header class="project-hero">
+      <div class="project-hero__inner">
+        <a href="index.html" class="project-hero__back">All Work</a>
+
+        <p class="project-hero__label">Brand Design</p>
+        <h1 class="project-hero__title">LAVA Leander<span class="project-hero__period">.</span></h1>
+        <p class="project-hero__intro">
+          Brand identity for a hookah lounge and café in Cedar Park, Texas.
+          The owners were starting from scratch and knew what they wanted to be, but not what it should look like.
+          Positioning, visual direction, the mark: all of it was open.
+        </p>
+
+        <div class="project-hero__tags" aria-label="Project details">
+          <span class="tag tag--m">Brand Design</span>
+          <span class="tag tag--y">Logo Design</span>
+          <span class="tag tag--c">Sole Contributor</span>
+          <span class="tag tag--y">2024</span>
+        </div>
+
+        <div class="project-hero__image">
+          <img
+            src="images/lava_side_night.webp"
+            alt="LAVA Cafe and Hookah Lounge exterior signage illuminated at night, backlit lettering against a dark sky"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="project-body">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Project details">
+        <div class="sidebar__block">
+          <p class="sidebar__label">Client</p>
+          <p class="sidebar__value">LAVA Leander<span>Cedar Park, Texas</span></p>
+        </div>
+        <div class="sidebar__block">
+          <p class="sidebar__label">My Role</p>
+          <p class="sidebar__value">Brand Designer<span>Sole contributor: positioning, mark, typography, system</span></p>
+        </div>
+        <div class="sidebar__block">
+          <p class="sidebar__label">Deliverables</p>
+          <p class="sidebar__value">
+            <span>Logo system (icon, lockup, wordmark)</span>
+            <span>Color palette</span>
+            <span>Light &amp; dark applications</span>
+            <span>Signage files</span>
+          </p>
+        </div>
+        <div class="sidebar__block">
+          <p class="sidebar__label">Status</p>
+          <div class="sidebar__status">
+            <span class="sidebar__dot" aria-hidden="true"></span>
+            Deployed
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <div class="content">
+
+        <!-- THE CONCEPT -->
+        <section aria-labelledby="concept-heading">
+          <h2 class="section-label"><span class="dot dot--magenta" aria-hidden="true"></span>The Concept</h2>
+          <h3 id="concept-heading">Two things that are already the same shape.</h3>
+          <p>
+            The top platter of a hookah pipe looks almost identical to an espresso saucer. That's the whole mark. One silhouette that reads as both, with no layering and no explanation required.
+          </p>
+          <p>
+            The owners had a concept and a location but no brand direction, so the visual language had to do that work too. Black and dark maroon because the place is a lounge, not a coffee shop. It should feel a little serious.
+          </p>
+
+          <!-- Light / dark split -->
+          <div class="concept-split" role="img" aria-label="LAVA logo shown on light background on the left and dark maroon brand background on the right">
+            <div class="concept-split__pane concept-split__pane--light">
+              <img src="images/color-type.svg" alt="LAVA logo in brand colors on light background" />
+            </div>
+            <div class="concept-split__pane concept-split__pane--dark">
+              <img src="images/negative-type2.svg" alt="LAVA logo in white on dark maroon background" />
+            </div>
+          </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section aria-labelledby="process-heading">
+          <h2 class="section-label"><span class="dot dot--yellow" aria-hidden="true"></span>Process</h2>
+          <h3 id="process-heading">Many ideas, one direction.</h3>
+          <p>
+            The first round of sketches went wide. Illustrated hookah pipes, type treatments where the hookah 
+            shape became a letterform, integrated wordmarks, abstract vessel forms. Most of them tried too hard 
+            to announce what the place was.
+          </p>
+          <p>
+            The shift was stopping trying to combine the two things and looking for where they were already the same. The cup-platter-as-hookah-saucer read was right there.
+          </p>
+
+          <!-- Sketches -->
+          <div class="process-full" aria-label="Thumbnail sketches exploring various logo directions">
+            <img
+              src="images/hookah_rounghs.webp"
+              alt="Eight hand-drawn thumbnail sketches showing a range of logo directions: illustrated hookah silhouettes, type-integrated approaches, and abstract vessel forms"
+            />
+            <p class="process-full__caption">
+              <strong>Thumbnail sketches.</strong>
+              The range runs from literal hookah illustration to type-driven approaches to abstract integrated marks. 
+              Most were eliminated for being too illustrative or for trying to explain the concept rather than embody it.
+            </p>
+          </div>
+
+          <!-- Concept refinement -->
+          <p style="margin-top: 40px;">
+            With the concept settled, the next question was proportion: how much cup, how much platter, how the stem element sits between them. Three directions, each shifting that balance.
+          </p>
+
+          <div class="process-grid process-grid--refinement" role="list" aria-label="Three concept refinement directions for the mark">
+            <div class="process-item" role="listitem">
+              <img
+                src="images/concept_refinement.jpg"
+                alt="Mark refinement direction one"
+              />
+            </div>
+            <div class="process-item" role="listitem">
+              <img
+                src="images/concept_refinement_2.jpg"
+                alt="Mark refinement direction two"
+              />
+            </div>
+            <div class="process-item" role="listitem">
+              <img
+                src="images/concept_refinement_3.jpg"
+                alt="Mark refinement direction three"
+              />
+            </div>
+          </div>
+          <p class="process-full__caption" style="margin-top: 12px;">
+            <strong>Concept refinement.</strong>
+            Different ways of showing the same idea — testing how the form could express the dual nature of the space before committing to a direction.
+          </p>
+
+          <!-- Flame / smoke iteration -->
+          <p style="margin-top: 40px;">
+            Once the mark shape was locked, the element above the cup became the decision. Six shapes tested across the flame-to-smoke spectrum.
+          </p>
+
+          <div class="process-grid process-grid--2" role="list" aria-label="Flame and smoke shape explorations">
+            <div class="process-item" role="listitem">
+              <img
+                src="images/flame_smoke_exploration.jpg"
+                alt="Six flame and smoke shape explorations ranging from angular flame to wispy smoke lines"
+              />
+            </div>
+          </div>
+          <p class="process-full__caption" style="margin-top: 12px;">
+            <strong>Flame and smoke explorations.</strong>
+            Testing different shapes for the element above the cup — how much it reads as fire versus steam, and how ambiguous it could stay.
+          </p>
+
+          <!-- Type exploration -->
+          <p style="margin-top: 40px;">
+            The typeface decision followed the same logic. Six options across weight and case. The high-contrast serif in the top row earned it on stroke variation alone.
+          </p>
+
+          <div class="process-grid process-grid--2" role="list" aria-label="Typeface explorations for the LAVA wordmark">
+            <div class="process-item" role="listitem">
+              <img
+                src="images/type_exploration.jpg"
+                alt="Six typeface explorations for the LAVA wordmark across different serif styles and cases"
+              />
+            </div>
+          </div>
+          <p class="process-full__caption" style="margin-top: 12px;">
+            <strong>Type explorations.</strong>
+            Six options testing weight, contrast, and case — finding a typeface that could sit next to the mark without competing with it.
+          </p>
+        </section>
+
+        <!-- THE SYSTEM -->
+        <section aria-labelledby="system-heading">
+          <h2 class="section-label"><span class="dot dot--cyan" aria-hidden="true"></span>The System</h2>
+          <h3 id="system-heading">Three lockups. Every background covered.</h3>
+          <p>
+            The system covers three arrangements: icon and wordmark together as the primary lockup, wordmark-only for tight horizontal spaces, and icon-only for small applications. Each exists in color, black, and white.
+          </p>
+
+          <div class="system-grid" role="list" aria-label="Logo system showing all variations on different backgrounds">
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--white">
+                <img src="images/color-type.svg" alt="Primary color lockup: icon and wordmark in brand colors on white" />
+              </div>
+            </div>
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--white">
+                <img src="images/bw-type.svg" alt="Black lockup: icon and wordmark in black on white" />
+              </div>
+            </div>
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--maroon">
+                <img src="images/negative-type2.svg" alt="White lockup: icon and wordmark in white on maroon brand background" />
+              </div>
+            </div>
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--white">
+                <img src="images/color.svg" alt="Color icon-only mark on white background" />
+              </div>
+            </div>
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--black">
+                <img src="images/negative.svg" alt="White icon-only mark on black background" />
+              </div>
+            </div>
+            <div class="system-item" role="listitem">
+              <div class="system-item__swatch system-item__swatch--light">
+                <img src="images/bw-word.svg" alt="Wordmark-only in black on light background" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Color palette -->
+          <p style="margin-top: 48px; margin-bottom: 0;">
+            Two colors. The near-black carries the wordmark and mark body. The dark maroon is reserved for 
+            the flame. It's the only element in the mark that carries warmth. That restraint is intentional.
+          </p>
+          <div class="palette" role="img" aria-label="LAVA brand color palette: Charcoal #2D2B2B, Deep Maroon #4C1514, White #FFFFFF">
+            <div class="palette__swatch" style="background: #2d2b2b;">
+              <div class="palette__swatch-inner palette__swatch-inner--light">
+                <p class="palette__name">Charcoal</p>
+                <p class="palette__hex">#2D2B2B</p>
+              </div>
+            </div>
+            <div class="palette__swatch" style="background: #4c1514;">
+              <div class="palette__swatch-inner palette__swatch-inner--light">
+                <p class="palette__name">Deep Maroon</p>
+                <p class="palette__hex">#4C1514</p>
+              </div>
+            </div>
+            <div class="palette__swatch" style="background: #FFFFFF; border-left: 1px solid var(--divider);">
+              <div class="palette__swatch-inner palette__swatch-inner--dark">
+                <p class="palette__name">White</p>
+                <p class="palette__hex">#FFFFFF</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- IN THE WORLD -->
+        <section aria-labelledby="world-heading">
+          <h2 class="section-label"><span class="dot dot--magenta" aria-hidden="true"></span>In the World</h2>
+          <h3 id="world-heading">It's on the building.</h3>
+          <p>
+            The mark went from a Figma artboard to a fabricated sign on a commercial building in Cedar Park. Working with the sign company on specs, material decisions, and installation was a different kind of education than anything screen-based.
+          </p>
+
+          <!-- Night shot hero -->
+          <div class="world-hero">
+            <img
+              src="images/lava_side_night.webp"
+              alt="LAVA Cafe and Hookah Lounge backlit exterior sign glowing at night. The mark and wordmark are rendered as dimensional letters against a dark sky."
+            />
+          </div>
+
+          <!-- Day front + coffee cup -->
+          <div class="world-grid">
+            <div class="world-grid__item">
+              <img
+                src="images/lava_front.jpg"
+                alt="LAVA storefront entrance in daylight, white dimensional letters and color mark mounted above the glass door on a dark wood panel facade"
+              />
+            </div>
+            <div class="world-grid__item">
+              <img
+                src="images/coffee_cup.webp"
+                alt="LAVA branded paper coffee cup in the foreground with an espresso machine pulling a shot behind it, the black icon and wordmark on a white cup"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- REFLECTION -->
+        <section aria-labelledby="reflection-heading">
+          <h2 class="section-label"><span class="dot dot--yellow" aria-hidden="true"></span>Reflection</h2>
+          <h3 id="reflection-heading">First client. A few things I won't forget.</h3>
+          <p>
+            This was my first freelance project. The design work was manageable. Working with a client for the first time was not.
+          </p>
+
+          <div class="takeaways">
+            <div class="takeaway">
+              <p class="takeaway__title">They picked the one I liked least.</p>
+              <p class="takeaway__desc">
+                You design for the client's business, not your own taste. Once I understood that the mark they chose actually worked for their context, the preference gap stopped mattering.
+              </p>
+            </div>
+            <div class="takeaway">
+              <p class="takeaway__title">Communication is half the work.</p>
+              <p class="takeaway__desc">
+                First-time business operators don't always know how to give design feedback. 
+                Asking better questions and translating vague reactions into a clear direction 
+                mattered more than any individual design decision.
+              </p>
+            </div>
+            <div class="takeaway">
+              <p class="takeaway__title">Handing off a design is its own skill.</p>
+              <p class="takeaway__desc">
+                A file that looks right in Figma is not a file that's ready to fabricate. Working with the sign company on specs, color mode, and material tolerances made clear that the design doesn't end when the visual does.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /content -->
+    </div><!-- /project-body -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/cdn-cgi/l/email-protection#254d4049494a65575c444b4d524a4a410b464a48">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+
+    // Footer click rotation
+    (function() {
+      var phrases = ['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];
+      var idx = 0;
+      var el = document.getElementById('footer-made');
+      if (!el) return;
+      el.addEventListener('click', function() {
+        idx = (idx + 1) % phrases.length;
+        el.innerHTML = phrases[idx] + ' &middot; ryan wood &middot; austin, tx';
+      });
+    })();
+
+    // Dark mode
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) {
+        document.body.classList.add('dark');
+        document.body.classList.remove('light');
+        btn.textContent = 'light';
+      } else {
+        document.body.classList.add('light');
+        document.body.classList.remove('dark');
+        btn.textContent = 'dark';
+      }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) {
+            document.body.classList.add('dark');
+            document.body.classList.remove('light');
+            btn.textContent = 'light';
+          } else {
+            document.body.classList.add('light');
+                       document.body.classList.remove('dark');
+            btn.textContent = 'dark';
+          }
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenInvite | Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      /* OpenInvite brand colors */
+      --oi-blue:   #47AAE9;
+      --oi-green:  #04A777;
+      --oi-orange: #FB8B24;
+      --oi-violet: #49323E;
+      --oi-white:  #EDEDED;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --prose-max: 70ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 250ms ease, color 250ms ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* SKIP LINK */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--oi-blue);
+      color: #1a1a1a;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--oi-blue);
+      outline-offset: 2px;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--magenta); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←';
+      font-size: 14px;
+      transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--oi-blue);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__title em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .project-hero__period { color: var(--oi-blue); }
+
+    .project-hero__intro {
+      margin-top: 32px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 70ch;
+      width: 100%;
+      line-height: 1.75;
+    }
+
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--c:hover { background: var(--oi-blue);   border-color: var(--oi-blue);   color: #1a1a1a; }
+    .tag--m:hover { background: var(--oi-green);  border-color: var(--oi-green);  color: #fff; }
+    .tag--y:hover { background: var(--oi-orange); border-color: var(--oi-orange); color: #1a1a1a; }
+
+    /* HERO IMAGE PLACEHOLDER */
+    .project-hero__image {
+      margin-top: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 860px;
+      border: 1px solid var(--divider);
+    }
+    .project-hero__image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .img-placeholder {
+      width: 100%;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .img-placeholder--hero { height: 400px; }
+    .img-placeholder--tall { height: 300px; }
+    .img-placeholder--medium { height: 220px; }
+    .img-placeholder--short { height: 160px; }
+    .img-placeholder__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 20px;
+    }
+    .img-placeholder__sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.6;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* MAIN BODY */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__value a {
+      color: var(--oi-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 13px;
+      font-weight: 400;
+      display: block;
+      transition: color 150ms ease;
+    }
+    .sidebar__value a:hover { color: var(--text-primary); }
+    .sidebar__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .sidebar__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--oi-blue); flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* CONTENT */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label.animate {
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.animate.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--cyan    { background: var(--oi-blue); }
+    .dot--magenta { background: var(--oi-green); }
+    .dot--yellow  { background: var(--oi-orange); }
+
+    .content h2.section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: normal;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .content h3 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 70ch;
+      width: 100%;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Numbered list */
+    .ol--numbered {
+      counter-reset: item;
+      list-style: none;
+      margin-top: 8px;
+    }
+    .content .ol--numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      padding-left: 0;
+      border-left: none;
+      margin-bottom: 28px;
+      align-items: start;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content .ol--numbered li::before {
+      content: counter(item);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #888888;
+      line-height: 1.5;
+    }
+
+    /* Plain bordered list */
+    .content ul.ul--plain {
+      list-style: none;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    .content ul.ul--plain li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 16px;
+      border-left: 2px solid var(--divider);
+      margin-bottom: 10px;
+      max-width: 70ch;
+      width: 100%;
+    }
+
+    /* SURVEY LINK */
+    .survey-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--oi-blue);
+      border: 1px solid var(--oi-blue);
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 20px 0 24px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .survey-link:hover {
+      background: var(--oi-blue);
+      color: #1a1a1a;
+    }
+    .survey-link::after {
+      content: '↗';
+      font-size: 12px;
+    }
+
+    /* HOW MIGHT WE */
+    .hmw-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .hmw-list li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 3px solid var(--divider);
+    }
+    .hmw-list li:nth-child(1) { border-color: var(--oi-blue); color: var(--oi-blue); font-size: 16px; font-style: italic; font-weight: 600; }
+
+    /* ARCHETYPES */
+    .archetypes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .archetype {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px 28px;
+      border: 1px solid var(--divider);
+    }
+    .archetype__icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+    .archetype__name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .archetype__section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+    .archetype ul {
+      list-style: none;
+      padding: 0;
+    }
+    .archetype ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .archetype ul li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .archetype--bookworm { border-top: 3px solid var(--oi-blue); }
+    .archetype--planner  { border-top: 3px solid var(--oi-green); }
+
+    /* SURVEY STAT STRIP */
+    .survey-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      margin-top: 28px;
+    }
+    .survey-stat {
+      padding: 28px 24px;
+      background: var(--surface);
+      border-right: 1px solid var(--divider);
+    }
+    .survey-stat:last-child { border-right: none; }
+    .survey-stat__num {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .survey-stat__unit {
+      font-size: 0.75em;
+      color: var(--oi-blue);
+    }
+    .survey-stat__label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 160px;
+    }
+
+    /* SURVEY QUOTE */
+    .survey-quote {
+      margin-top: 28px;
+      padding: 28px 32px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--oi-blue);
+    }
+    .survey-quote__question {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .survey-quote__text {
+      font-family: var(--serif);
+      font-size: clamp(15px, 2vw, 18px);
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .survey-quote__attr {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* IMAGE GRID */
+    .img-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .img-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .img-grid--2 { grid-template-columns: repeat(2, 1fr); }
+
+    /* DECISION CALLOUT */
+    .decision-callout {
+      margin-top: 32px;
+      padding: 24px 28px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      border-left: 3px solid var(--oi-orange);
+    }
+    .decision-callout__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .decision-callout__text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 65ch;
+    }
+    .decision-callout__text strong { color: var(--text-primary); }
+
+    /* VISUAL SYSTEM */
+    .vs-block {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--divider);
+    }
+    .vs-block:first-of-type {
+      margin-top: 28px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .vs-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .vs-sublabel {
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Manrope', sans-serif;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    /* OI COLOR PALETTE */
+    .oi-palette {
+      display: flex;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .oi-palette__swatch {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      width: 20%;
+      transition: width 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .oi-palette__swatch.is-expanded { width: 40%; }
+    .oi-palette__swatch.is-compressed { width: 15%; }
+    .oi-palette__swatch-inner {
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .oi-palette__name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .oi-palette__hex {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease 40ms, transform 200ms ease 40ms;
+    }
+    .oi-palette__swatch-inner--dark .oi-palette__name,
+    .oi-palette__swatch-inner--dark .oi-palette__hex { color: rgba(255,255,255,0.85); }
+    .oi-palette__swatch-inner--light .oi-palette__name,
+    .oi-palette__swatch-inner--light .oi-palette__hex { color: rgba(0,0,0,0.6); }
+    .oi-palette__swatch.is-expanded .oi-palette__name,
+    .oi-palette__swatch.is-expanded .oi-palette__hex {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* OI TYPE SPECIMENS */
+    .oi-type-specimens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .oi-type-specimen {
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      background: #0D0D14;
+    }
+    .oi-type-specimen__display {
+      padding: 24px 20px 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .oi-type-specimen__big {
+      font-family: 'Manrope', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .oi-type-specimen__alpha {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.02em;
+      margin-top: 12px;
+    }
+    .oi-type-specimen__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .oi-type-specimen__weight {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.01em;
+    }
+    .oi-type-specimen__num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.04em;
+    }
+
+    /* HI-FI FLOW SECTIONS */
+    .hifi-section {
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--divider);
+    }
+    .hifi-section:first-of-type {
+      margin-top: 28px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .hifi-section__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .hifi-section__title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .hifi-section__desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 65ch;
+      margin-bottom: 20px;
+    }
+
+    /* TAKEAWAY CARDS */
+    .takeaways {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .takeaway {
+      border-left: 3px solid var(--divider);
+      padding: 16px 20px;
+    }
+    .takeaway:nth-child(1) { border-color: var(--oi-blue); }
+    .takeaway:nth-child(2) { border-color: var(--oi-green); }
+    .takeaway:nth-child(3) { border-color: var(--oi-orange); }
+    .takeaway__title {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .takeaway__desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+      max-width: var(--prose-max);
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--oi-blue); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--oi-blue); }
+    .footer__links a:nth-child(2)::after { background: var(--oi-green); }
+    .footer__links a:nth-child(3)::after { background: var(--oi-orange); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* DARK MODE */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+      }
+      body:not(.light) .nav__logo span { color: var(--cyan); }
+      body:not(.light) .footer__cta .line2 { color: var(--oi-blue); }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+    }
+    body.dark .nav__logo span { color: var(--cyan); }
+    body.dark .footer__cta .line2 { color: var(--oi-blue); }
+    body.light {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+    }
+    body.light .nav__logo span { color: var(--magenta); }
+    body.light .footer__cta .line2 { color: var(--oi-blue); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .project-body { grid-template-columns: 1fr; gap: 48px; }
+      .sidebar { position: static; }
+      .archetypes { grid-template-columns: 1fr; }
+      .survey-stats { grid-template-columns: 1fr; }
+      .survey-stat { border-right: none; border-bottom: 1px solid var(--divider); }
+      .survey-stat:last-child { border-bottom: none; }
+      .oi-type-specimens { grid-template-columns: 1fr; }
+      .img-grid--3 { grid-template-columns: repeat(2, 1fr); }
+      .video-grid { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+      .nav__links { gap: 20px; }
+      .img-grid--2 { grid-template-columns: 1fr; }
+      .oi-palette { height: 80px; }
+      .oi-type-specimens { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" id="nav" aria-label="Site navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Ryan Wood<span>.</span></a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode">dark</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="project-hero__inner">
+      <a href="index.html" class="project-hero__back">Back to work</a>
+      <p class="project-hero__label">UI/UX Design</p>
+      <h1 class="project-hero__title">
+        Open<em>Invite</em><span class="project-hero__period">.</span>
+      </h1>
+      <p class="project-hero__intro">Scheduling meetups with friends takes more effort than it should. OpenInvite cuts the back-and-forth down to one place where a group can agree on a time and actually show up.</p>
+      <div class="project-hero__tags">
+        <span class="tag tag--c">UX Research</span>
+        <span class="tag tag--m">UX Design</span>
+        <span class="tag tag--y">1 Month</span>
+        <span class="tag tag--c">Team of 3</span>
+      </div>
+
+      <div class="project-hero__image">
+        <img src="images/header_image.jpg" alt="OpenInvite app header mockup showing the home screen and event creation flow" width="860" />
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="project-body" id="main-content">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Project details">
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Role</p>
+        <p class="sidebar__value">
+          UX Research
+          <span>UX Design</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Timeline</p>
+        <p class="sidebar__value">1 month</p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Tools</p>
+        <p class="sidebar__value">
+          Figma
+          <span>FigJam</span>
+          <span>Google Forms</span>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Collaborators</p>
+        <p class="sidebar__value">
+          <a href="https://lottiebdesign.com/" target="_blank" rel="noopener">Lottie Brown<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://quintonrking.com/" target="_blank" rel="noopener">Quinton King<span class="sr-only"> (opens in new tab)</span></a>
+        </p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Type</p>
+        <p class="sidebar__value">Academic Project</p>
+      </div>
+
+      <div class="sidebar__block">
+        <p class="sidebar__label">Status</p>
+        <p class="sidebar__status">
+          <span class="sidebar__dot"></span>Prototype complete
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- CONCEPTION -->
+      <section aria-labelledby="conception-heading">
+        <h2 class="section-label"><span class="dot dot--cyan"></span>Initial Conception</h2>
+        <h3 id="conception-heading">Getting together shouldn't require a group chat spiral.</h3>
+        <p>The three of us had all felt this firsthand. You want to see your friends. You suggest a day. Half the group is busy, someone suggests a new time, replies trickle in over two days, and by the end you either pick a bad time that not everyone can make or the whole thing quietly falls apart. The problem wasn't people not wanting to hang out. It was that coordinating with a group had too many steps, too much back-and-forth, and no single place to land.</p>
+        <p>Existing tools weren't solving this well. General calendar apps are personal by design. When You Work is built for shift scheduling, not casual plans. Group chats are where coordination goes to get buried. We wanted to build something purpose-made for the one specific thing: getting a group of friends to agree on a time to meet up.</p>
+
+        <p><strong>The Challenge</strong></p>
+        <p>Everyone wants to spend time with the people they care about, but coordinating schedules across a group is often difficult. A simple platform for friend groups to check mutual availability and lock in a time, without the overhead of a full calendar integration, is what's missing.</p>
+
+        <p><strong>The Goal</strong></p>
+        <p>Create a mobile app that lets groups of friends quickly create events, share availability, and schedule the right time to meet, while keeping personal calendar details private.</p>
+      </section>
+
+      <!-- RESEARCH -->
+      <section aria-labelledby="research-heading">
+        <h2 class="section-label"><span class="dot dot--magenta"></span>Research</h2>
+        <h3 id="research-heading">Why is it actually difficult for people to meet up with friends?</h3>
+        <p>Before touching a wireframe, we ran a survey to identify where the real problems were and understand what features people already expected from a scheduling tool. Over 50 respondents gave us the signal we needed to move forward with confidence.</p>
+
+        <a
+          href="https://docs.google.com/forms/d/1vy869wnZD-LcAi6Gvfro-hEm5G-6wUKFnC-CeyMLQhE/viewanalytics"
+          class="survey-link"
+          target="_blank"
+          rel="noopener"
+          aria-label="View survey responses on Google Forms (opens in new tab)"
+        >View Survey Responses<span class="sr-only"> (opens in new tab)</span></a>
+
+        <!-- STAT STRIP -->
+        <div class="survey-stats" aria-label="Key survey findings">
+          <div class="survey-stat">
+            <p class="survey-stat__num">50<span class="survey-stat__unit">+</span></p>
+            <p class="survey-stat__label">respondents across age groups and social situations</p>
+          </div>
+          <div class="survey-stat">
+            <p class="survey-stat__num">#1</p>
+            <p class="survey-stat__label">pain point: conflicting schedules and slow communication</p>
+          </div>
+          <div class="survey-stat">
+            <p class="survey-stat__num">Top</p>
+            <p class="survey-stat__label">expected features: shared calendar view and availability sync</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 32px;"><strong>Three takeaways shaped the design direction.</strong></p>
+        <ol class="ol--numbered">
+          <li><span>Conflicting schedules, slow back-and-forth, and individual time constraints were the main barriers to making plans. Not lack of interest.</span></li>
+          <li><span>People expected comprehensive scheduling and calendar tools, but had strong concerns about sharing full calendar access with friends.</span></li>
+          <li><span>There was a clear appetite for a lightweight middle ground: something that signals rough availability without exposing personal details.</span></li>
+        </ol>
+
+        <div class="survey-quote" aria-label="Key research insight">
+          <p class="survey-quote__question">What this told us</p>
+          <p class="survey-quote__text">Privacy was the constraint that would shape every decision. People wanted to coordinate, but they didn't want to hand over their calendars. Any feature that required too much disclosure would be a blocker, not a convenience.</p>
+        </div>
+
+        <h3 style="margin-top: 48px;">How might we?</h3>
+        <p>These questions helped us reframe the problem from a technical scheduling challenge into a human coordination one.</p>
+        <ul class="hmw-list" role="list">
+          <li>How might we help friend groups find common free times without requiring full calendar access?</li>
+          <li>How might we reduce the number of messages it takes to agree on a time?</li>
+          <li>How might we let people signal availability without feeling pressured or exposed?</li>
+          <li>How might we make event creation feel lightweight enough that someone actually starts it?</li>
+        </ul>
+
+        <h3 style="margin-top: 48px;">User Archetypes</h3>
+        <p>Two distinct patterns emerged from the survey data. They represent opposite ends of the coordination dynamic: the person who gets dragged in, and the person doing the dragging. Designing for both meant the app had to work passively and actively.</p>
+
+        <div class="archetypes">
+          <div class="archetype archetype--bookworm">
+            <p class="archetype__icon" aria-hidden="true">📚</p>
+            <p class="archetype__name">The Bookworm</p>
+            <p class="archetype__section-title">Behavior</p>
+            <ul>
+              <li>Struggles to carve out social time around academic and work commitments</li>
+              <li>Feels stressed when coordinating plans adds to an already full plate</li>
+              <li>Values efficiency and gravitates toward tools that simplify rather than add steps</li>
+            </ul>
+            <p class="archetype__section-title">Core Needs</p>
+            <ul>
+              <li>A way to indicate when they might be free without committing upfront</li>
+              <li>An interface that doesn't add steps or require manual data entry</li>
+              <li>Social features that encourage connection without adding pressure</li>
+            </ul>
+          </div>
+
+          <div class="archetype archetype--planner">
+            <p class="archetype__icon" aria-hidden="true">📋</p>
+            <p class="archetype__name">The Planner</p>
+            <p class="archetype__section-title">Behavior</p>
+            <ul>
+              <li>Takes the lead on organizing group events and chasing down RSVPs</li>
+              <li>Feels the weight of being the one person keeping things moving</li>
+              <li>Wants friends to participate equally in the scheduling process</li>
+            </ul>
+            <p class="archetype__section-title">Core Needs</p>
+            <ul>
+              <li>Tools that distribute scheduling effort across the whole group</li>
+              <li>A single place to propose, adjust, and confirm a time</li>
+              <li>Visibility into who has responded and who hasn't</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTION -->
+      <section aria-labelledby="execution-heading">
+        <h2 class="section-label"><span class="dot dot--cyan"></span>Execution</h2>
+        <h3 id="execution-heading">From wireframes to a decision that changed the whole product.</h3>
+        <p>With research complete, we moved into low-fidelity wireframes for a mobile app. Our target audience skewed younger, so mobile-first was a given. The lo-fi phase was about pressure-testing assumptions before investing in high-fidelity work. Three screens anchored the early work: the home feed, the event creation flow, and the event detail view.</p>
+
+        <p><strong>Low-Fidelity Mockups</strong></p>
+        <div class="img-grid img-grid--3" aria-label="Lo-fi wireframes: home screen, event creation, and event detail">
+          <img src="images/home1.png" alt="Lo-fi wireframe of the home screen showing Meet Right Now availability list, Events Near You, and Upcoming Meetups" style="border-radius:8px;border:1px solid var(--divider);width:100%;height:auto;display:block;" />
+          <img src="images/Calendar.png" alt="Lo-fi wireframe of the event creation screen showing a date picker, friend availability, and location search" style="border-radius:8px;border:1px solid var(--divider);width:100%;height:auto;display:block;" />
+          <img src="images/event.png" alt="Lo-fi wireframe of the event detail screen showing event info and friends who might be interested" style="border-radius:8px;border:1px solid var(--divider);width:100%;height:auto;display:block;" />
+        </div>
+
+        <div class="decision-callout" aria-label="Key design decision">
+          <p class="decision-callout__label">The Pivotal Decision</p>
+          <p class="decision-callout__text">The original design asked users to input their schedules directly. During wireframe review, this immediately surfaced the same concern our research had flagged: people didn't want to hand over that level of detail. Entering a full schedule felt invasive rather than helpful. We scrapped the idea entirely and replaced it with a <strong>"might be available" tag</strong> that users could apply to their profile at any time. It communicates rough openness without requiring any commitment or disclosure. That single change made the whole concept feel safer and more honest about what it was asking people to share.</p>
+        </div>
+
+        <p style="margin-top: 40px;"><strong>UI and Visual Design</strong></p>
+        <p>The interaction model was done. Visual design was next. We chose a dark mode aesthetic with bright accents, pairing a clean sans-serif type system with high contrast to keep things legible and energetic. The app needed to feel social and alive.</p>
+
+        <div class="vs-block">
+          <p class="vs-label">Typography</p>
+          <p class="vs-sublabel">TT Commons Pro</p>
+          <div class="oi-type-specimens" aria-label="Type weight specimens for TT Commons Pro">
+            <div class="oi-type-specimen">
+              <div class="oi-type-specimen__display">
+                <p class="oi-type-specimen__big" style="font-weight: 700;">Ag</p>
+                <p class="oi-type-specimen__alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+              </div>
+              <div class="oi-type-specimen__footer">
+                <span class="oi-type-specimen__weight">Bold</span>
+                <span class="oi-type-specimen__num">700</span>
+              </div>
+            </div>
+            <div class="oi-type-specimen">
+              <div class="oi-type-specimen__display">
+                <p class="oi-type-specimen__big" style="font-weight: 500;">Ag</p>
+                <p class="oi-type-specimen__alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+              </div>
+              <div class="oi-type-specimen__footer">
+                <span class="oi-type-specimen__weight">Medium</span>
+                <span class="oi-type-specimen__num">500</span>
+              </div>
+            </div>
+            <div class="oi-type-specimen">
+              <div class="oi-type-specimen__display">
+                <p class="oi-type-specimen__big" style="font-weight: 400;">Ag</p>
+                <p class="oi-type-specimen__alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+              </div>
+              <div class="oi-type-specimen__footer">
+                <span class="oi-type-specimen__weight">Regular</span>
+                <span class="oi-type-specimen__num">400</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-block">
+          <p class="vs-label">Color System</p>
+          <p class="vs-sublabel">Five Colors, Each Doing Real Work</p>
+          <div class="oi-palette" aria-label="OpenInvite color palette: Memory Blue, Venue Violet, Polaroid White, New Season's Green, Summer Orange">
+            <div class="oi-palette__swatch" style="background: #47AAE9;">
+              <div class="oi-palette__swatch-inner oi-palette__swatch-inner--dark">
+                <p class="oi-palette__name">Memory Blue</p>
+                <p class="oi-palette__hex">#47AAE9</p>
+              </div>
+            </div>
+            <div class="oi-palette__swatch" style="background: #49323E;">
+              <div class="oi-palette__swatch-inner oi-palette__swatch-inner--dark">
+                <p class="oi-palette__name">Venue Violet</p>
+                <p class="oi-palette__hex">#49323E</p>
+              </div>
+            </div>
+            <div class="oi-palette__swatch" style="background: #EDEDED;">
+              <div class="oi-palette__swatch-inner oi-palette__swatch-inner--light">
+                <p class="oi-palette__name">Polaroid White</p>
+                <p class="oi-palette__hex">#EDEDED</p>
+              </div>
+            </div>
+            <div class="oi-palette__swatch" style="background: #04A777;">
+              <div class="oi-palette__swatch-inner oi-palette__swatch-inner--dark">
+                <p class="oi-palette__name">New Season's Green</p>
+                <p class="oi-palette__hex">#04A777</p>
+              </div>
+            </div>
+            <div class="oi-palette__swatch" style="background: #FB8B24;">
+              <div class="oi-palette__swatch-inner oi-palette__swatch-inner--dark">
+                <p class="oi-palette__name">Summer Orange</p>
+                <p class="oi-palette__hex">#FB8B24</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-block">
+          <p class="vs-label">Branding</p>
+          <p class="vs-sublabel">Logo and App Icon</p>
+          <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;max-width:65ch;margin-bottom:24px;">The blue dot pulls double duty: it reads as a notification badge on the app icon, and as a punctuation mark on the wordmark. The dark background version leads in context where the app is actually seen — phones, dark UIs, app stores.</p>
+          <div class="img-grid img-grid--2" aria-label="OpenInvite logo and app icon">
+            <img
+              src="images/primary_logo.png"
+              alt="OpenInvite primary logo: white wordmark on dark rounded background with blue dot accent"
+              style="border-radius:10px;border:1px solid var(--divider);width:100%;height:180px;object-fit:contain;display:block;background:#fff;padding:40px;"
+            />
+            <img
+              src="images/secondary_logo.png"
+              alt="OpenInvite secondary logo: dark wordmark on transparent background"
+              style="border-radius:10px;border:1px solid var(--divider);width:100%;height:180px;object-fit:contain;display:block;background:#fff;padding:24px;"
+            />
+          </div>
+          <div style="margin-top:12px;max-width:160px;">
+            <img
+              src="images/app_icon.png"
+              alt="OpenInvite app icon: bold O letterform with blue notification dot on dark squircle background"
+              style="border-radius:28px;border:1px solid var(--divider);width:100%;height:auto;display:block;background:#fff;padding:40px;"
+            />
+          </div>
+        </div>
+
+        <p style="margin-top: 40px;"><strong>High-Fidelity Prototype</strong></p>
+        <p>Two flows, recorded from the working prototype. The interaction centers on seeing who's free and creating something around that.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:28px;">
+
+          <!-- Labels row -->
+          <p class="hifi-section__label">Flow 01</p>
+          <p class="hifi-section__label">Flow 02</p>
+
+          <!-- Titles row -->
+          <p class="hifi-section__title">Home and Invite</p>
+          <p class="hifi-section__title">Event Creation</p>
+
+          <!-- Descriptions row -->
+          <p class="hifi-section__desc">The home screen surfaces who might be free and what events are already happening nearby. From there, inviting a friend is one tap.</p>
+          <p class="hifi-section__desc">Creating a meetup from scratch: pick a location, lock in a date and time, choose who to invite. The whole flow is designed to feel like three decisions, not a form.</p>
+
+          <!-- Videos row -->
+          <div style="width:100%;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+            <iframe
+              src="https://player.vimeo.com/video/1175749470?dnt=1"
+              width="100%"
+              style="display:block;aspect-ratio:9/16;border:0;"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              title="Home and invite flow: loading the app, seeing available friends, and browsing nearby events"
+            ></iframe>
+          </div>
+          <div style="width:100%;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--divider);background:var(--surface);">
+            <iframe
+              src="https://player.vimeo.com/video/1175749445?dnt=1"
+              width="100%"
+              style="display:block;aspect-ratio:9/16;border:0;"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              title="Event creation flow: selecting a location, choosing a date and time, and inviting friends"
+            ></iframe>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- REFLECTION -->
+      <section aria-labelledby="reflection-heading">
+        <h2 class="section-label"><span class="dot dot--yellow"></span>Reflection</h2>
+        <h3 id="reflection-heading">What this project taught us about designing for trust.</h3>
+        <p>OpenInvite was a one-month sprint from survey to prototype. The timeline was tight enough that every decision had real consequences. That pressure made the research phase the most important month of work.</p>
+
+        <div class="takeaways" style="margin-top: 32px;">
+          <div class="takeaway">
+            <p class="takeaway__title">Privacy Is a Design Constraint, Not a Legal Checkbox</p>
+            <p class="takeaway__desc">The single most important decision in the project came from listening to what people were worried about, not just what they wanted. Swapping full calendar input for the "might be available" tag only happened because the research had already told us people were uncomfortable with the alternative. User discomfort is a design signal. It's worth treating it like one on every project.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Lo-Fi Is for Breaking Things, Not Refining Them</p>
+            <p class="takeaway__desc">The wireframe stage was where the original schedule-input concept fell apart, which is exactly when it should have. Getting to that failure quickly, before any high-fidelity investment, is the whole point of low-fidelity work. Don't make wireframes polished.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Designing for Casual Use Is Harder Than It Looks</p>
+            <p class="takeaway__desc">Apps like this have to feel lighter than they are. The underlying coordination problem is genuinely complex, but the experience of using the app cannot feel that way. Getting that balance right was the hardest design problem on this project.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 40px;"><strong>Future Improvements</strong></p>
+        <ol class="ol--numbered">
+          <li><span>AI-driven scheduling suggestions based on a user's past availability patterns, so the app gets smarter the more it's used.</span></li>
+          <li><span>Optional integration with popular calendar apps for one-tap event syncing, without making it a required step.</span></li>
+          <li><span>In-app group chat scoped to individual events, so coordination stays in one place instead of bouncing back to a separate messaging thread.</span></li>
+        </ol>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /project-body -->
+
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made">made with care &middot; ryan wood &middot; austin, tx</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/cdn-cgi/l/email-protection#88e0ede4e4e7c8faf1e9e6e0ffe7e7eca6ebe7e5">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank" rel="noopener">r&eacute;sum&eacute;<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank" rel="noopener">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      labels.forEach(function(el) { el.classList.add('animate'); });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+
+    // Dark mode
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) {
+        document.body.classList.add('dark');
+        document.body.classList.remove('light');
+        btn.textContent = 'light';
+      } else {
+        document.body.classList.add('light');
+        document.body.classList.remove('dark');
+        btn.textContent = 'dark';
+      }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) {
+            document.body.classList.add('dark');
+            document.body.classList.remove('light');
+            btn.textContent = 'light';
+          } else {
+            document.body.classList.add('light');
+            document.body.classList.remove('dark');
+            btn.textContent = 'dark';
+          }
+        }
+      });
+    })();
+
+    // Footer easter egg
+    (function() {
+      var el = document.getElementById('footer-made');
+      var phrases = ['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];
+      var idx = 0;
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function() {
+        idx = (idx + 1) % phrases.length;
+        el.innerHTML = phrases[idx] + ' &middot; ryan wood &middot; austin, tx';
+      });
+    })();
+
+    // Palette hover
+    (function() {
+      var swatches = document.querySelectorAll('.oi-palette__swatch');
+      swatches.forEach(function(swatch) {
+        swatch.addEventListener('mouseenter', function() {
+          swatches.forEach(function(s) {
+            s.classList.remove('is-expanded');
+            s.classList.add('is-compressed');
+          });
+          swatch.classList.remove('is-compressed');
+          swatch.classList.add('is-expanded');
+        });
+        swatch.addEventListener('mouseleave', function() {
+          swatches.forEach(function(s) {
+            s.classList.remove('is-expanded', 'is-compressed');
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

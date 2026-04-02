@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout Society | Ryan Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #FAFAFA;
+      --text-primary:  #111111;
+      --text-secondary:#555555;
+      --text-muted:    #767676;
+      --divider:       #E5E5E5;
+      --surface:       #F2F2F2;
+      --nav-bg:        rgba(250,250,250,0.92);
+      --cyan:    #00B8D9;
+      --magenta: #E8006F;
+      --yellow:  #FFD600;
+      /* Sprout Society brand colors */
+      --ss-seedling: #71b043;
+      --ss-mist:     #f3f0f5;
+      --ss-spade:    #454955;
+      --ss-shade:    #0e0c0d;
+      --accent:  #FFD600;
+      --accent-light: #FFFBE6;
+      --serif: 'Libre Caslon Text', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --max-w: 1200px;
+      --pad-x: 40px;
+      --prose-max: 70ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 250ms ease, color 250ms ease;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #4a3a00;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 0 0 6px 6px;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease;
+    }
+    .nav.scrolled { border-color: var(--divider); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px var(--pad-x); max-width: var(--max-w); margin: 0 auto;
+    }
+    .nav__logo { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .nav__logo span { color: var(--text-primary); }
+    .nav__logo span.nav__logo-period { color: var(--ss-seedling); }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a {
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      letter-spacing: 0.01em; transition: color 150ms ease; position: relative;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width 200ms ease;
+    }
+    .nav__links li:nth-child(2) a::after { background: var(--magenta); }
+    .nav__links li:nth-child(3) a::after { background: var(--yellow); }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a:hover::after { width: 100%; }
+    .dark-toggle {
+      font-size: 13px; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; background: none; border: none; padding: 0;
+      letter-spacing: 0.01em; transition: color 150ms ease; font-family: var(--sans);
+    }
+    .dark-toggle:hover { color: var(--text-primary); }
+
+    /* ── HERO ── */
+    .project-hero {
+      border-bottom: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .project-hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .project-hero__back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 48px; transition: color 150ms ease;
+    }
+    .project-hero__back:hover { color: var(--text-primary); }
+    .project-hero__back::before {
+      content: '←';
+      font-size: 14px;
+      transition: transform 150ms ease;
+    }
+    .project-hero__back:hover::before { transform: translateX(-3px); }
+
+    .project-hero__label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .project-hero__label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--ss-seedling);
+    }
+    .project-hero__title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      max-width: 800px;
+    }
+    .project-hero__title em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .project-hero__period { color: var(--ss-seedling); }
+
+    .project-hero__intro {
+      margin-top: 32px;
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 70ch;
+      width: 100%;
+      line-height: 1.75;
+    }
+
+    .project-hero__tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border: 1px solid #BBBBBB; border-radius: 20px;
+      color: var(--text-primary);
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      cursor: default;
+    }
+    .tag--m:hover  { background: var(--ss-seedling); border-color: var(--ss-seedling); color: #fff; }
+    .tag--c:hover  { background: var(--ss-spade);    border-color: var(--ss-spade);    color: #fff; }
+    .tag--y:hover  { background: var(--ss-shade);    border-color: var(--ss-shade);    color: #fff; }
+
+    /* ── HERO IMAGE ── */
+    .project-hero__image {
+      margin-top: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 860px;
+      border: 1px solid var(--divider);
+    }
+    .project-hero__image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── MAIN BODY ── */
+    .project-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--pad-x) 120px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar__block {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sidebar__block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sidebar__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sidebar__value {
+      font-size: 14px; font-weight: 500; color: var(--text-primary); line-height: 1.6;
+    }
+    .sidebar__value span {
+      display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px;
+    }
+    .sidebar__status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--text-primary);
+    }
+    .sidebar__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ss-seedling); flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label.animate {
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 400ms ease, transform 400ms cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .section-label.animate.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .section-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot--yellow-accent { background: var(--ss-seedling); }
+    .dot--cyan    { background: var(--ss-spade); }
+    .dot--magenta { background: var(--ss-spade); }
+    .dot--yellow  { background: var(--ss-seedling); }
+
+    .content h2.section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: normal;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .content h3 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    .content p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 70ch;
+      width: 100%;
+    }
+    .content p:last-child { margin-bottom: 0; }
+    .content strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Numbered list */
+    .ol--numbered {
+      counter-reset: item;
+      list-style: none;
+      margin-top: 8px;
+    }
+    .content .ol--numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      padding-left: 0;
+      border-left: none;
+      margin-bottom: 28px;
+      align-items: start;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .content .ol--numbered li::before {
+      content: counter(item);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #888888;
+      line-height: 1.5;
+    }
+
+    /* Bullet list */
+    .content ul.ul--plain {
+      list-style: none;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    .content ul.ul--plain li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 16px;
+      border-left: 2px solid var(--divider);
+      margin-bottom: 10px;
+      max-width: 70ch;
+      width: 100%;
+    }
+
+    /* ── CHALLENGE / GOAL CARDS ── */
+    .cg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .cg-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 28px 24px;
+      border: 1px solid var(--divider);
+    }
+    .cg-card--challenge { border-top: 3px solid var(--ss-spade); }
+    .cg-card--goal      { border-top: 3px solid var(--ss-seedling); }
+    .cg-card__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;
+    }
+    .cg-card__text {
+      font-size: 15px; color: var(--text-secondary); line-height: 1.7;
+    }
+
+    /* ── INSIGHT CALLOUT ── */
+    .insight {
+      background: var(--accent-light);
+      border-left: 3px solid var(--ss-seedling);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 24px 0;
+      max-width: 70ch;
+    }
+    .insight__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;
+    }
+    .insight__text {
+      font-size: 15px; color: var(--text-primary); line-height: 1.7; font-weight: 500;
+    }
+
+    /* ── STAT ROW ── */
+    .stat-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat__num {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── EMPATHY MAP ── */
+    .empathy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .empathy-quad {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 24px 22px;
+      border: 1px solid var(--divider);
+    }
+    .empathy-quad__label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;
+    }
+    .empathy-quad ul {
+      list-style: none;
+      padding: 0;
+    }
+    .empathy-quad ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .empathy-quad ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .empathy-quad:nth-child(1) { border-top: 3px solid var(--ss-seedling); }
+    .empathy-quad:nth-child(2) { border-top: 3px solid var(--ss-spade); }
+    .empathy-quad:nth-child(3) { border-top: 3px solid var(--ss-mist); }
+    .empathy-quad:nth-child(4) { border-top: 3px solid var(--ss-shade); }
+
+    /* ── ARCHETYPES ── */
+    .archetypes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .archetype {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px 28px;
+      border: 1px solid var(--divider);
+    }
+    .archetype--seeker    { border-top: 3px solid var(--ss-seedling); }
+    .archetype--thumb     { border-top: 3px solid var(--ss-spade); }
+    .archetype__name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .archetype__tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .archetype__section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+    .archetype ul {
+      list-style: none;
+      padding: 0;
+    }
+    .archetype ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .archetype ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+
+    /* ── IMAGE GRID ── */
+    .img-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .img-grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .img-grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .img-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .img-grid img, .img-single img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      object-fit: contain;
+    }
+    .img-single { margin-top: 28px; }
+    .img-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+      max-width: 70ch;
+    }
+
+    /* ── PROCESS STEP ── */
+    .process-steps {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .process-step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 32px;
+      position: relative;
+    }
+    .process-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--divider);
+    }
+    .process-step__num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--divider);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .process-step__body {}
+    .process-step__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      padding-top: 10px;
+    }
+    .process-step__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    /* ── HMW LIST ── */
+    .hmw-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .hmw-list li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 3px solid var(--divider);
+    }
+    .hmw-list li:nth-child(1) { border-color: var(--ss-seedling); color: var(--text-primary); font-size: 16px; font-style: italic; font-weight: 600; }
+
+    /* ── TAKEAWAY CARDS ── */
+    .takeaways {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .takeaway {
+      border-left: 3px solid var(--divider);
+      padding: 16px 20px;
+    }
+    .takeaway:nth-child(1) { border-color: var(--ss-seedling); }
+    .takeaway:nth-child(2) { border-color: var(--ss-spade); }
+    .takeaway:nth-child(3) { border-color: var(--ss-shade); }
+    .takeaway__title {
+      font-size: 14px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .takeaway__desc {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+      max-width: var(--prose-max);
+    }
+
+    /* ── WRITING NOTE (visible in source, not on page) ── */
+    /* All <!-- WRITING NOTE: --> comments are in the HTML source for your reference */
+
+    /* ── COLOR PALETTE ── */
+    .ss-palette {
+      display: flex;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      margin-top: 24px;
+    }
+    .ss-palette__swatch {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      width: 25%;
+      transition: width 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ss-palette__swatch.is-expanded { width: 46%; }
+    .ss-palette__swatch.is-compressed { width: 18%; }
+    .ss-palette__swatch-inner {
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ss-palette__name {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .ss-palette__hex {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease 40ms, transform 200ms ease 40ms;
+    }
+    .ss-palette__swatch-inner--dark .ss-palette__name,
+    .ss-palette__swatch-inner--dark .ss-palette__hex { color: rgba(255,255,255,0.85); }
+    .ss-palette__swatch-inner--light .ss-palette__name,
+    .ss-palette__swatch-inner--light .ss-palette__hex { color: rgba(0,0,0,0.6); }
+    .ss-palette__swatch.is-expanded .ss-palette__name,
+    .ss-palette__swatch.is-expanded .ss-palette__hex {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 600px) { .ss-palette { height: 80px; } }
+
+    /* ── BRAND GRID ── */
+    .brand-icon-wrap img {
+      width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      display: block;
+    }
+
+    /* ── VIMEO EMBED ── */
+    .vimeo-wrap {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      margin-top: 28px;
+    }
+    .vimeo-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--divider);
+      padding: 80px 0 60px;
+    }
+    .footer__cta {
+      font-family: var(--serif); font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 40px;
+    }
+    .footer__cta .line2 { color: var(--cyan); font-style: italic; }
+    .footer__meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer__info { font-size: 13px; color: var(--text-muted); }
+    .footer__links { display: flex; gap: 28px; }
+    .footer__links a {
+      font-size: 13px; color: var(--text-secondary); transition: color 150ms ease; position: relative;
+    }
+    .footer__links a::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; transition: width 200ms ease;
+    }
+    .footer__links a:nth-child(1)::after { background: var(--cyan); }
+    .footer__links a:nth-child(2)::after { background: var(--magenta); }
+    .footer__links a:nth-child(3)::after { background: var(--yellow); }
+    .footer__links a:hover { color: var(--text-primary); }
+    .footer__links a:hover::after { width: 100%; }
+
+    /* ── DARK MODE ── */
+    @media (prefers-color-scheme: dark) {
+      body:not(.light) {
+        --bg:            #111111;
+        --text-primary:  #F5F5F5;
+        --text-secondary:#AAAAAA;
+        --text-muted:    #666666;
+        --divider:       #2A2A2A;
+        --surface:       #1A1A1A;
+        --nav-bg:        rgba(17,17,17,0.92);
+        --accent-light:  #2a2600;
+      }
+      body:not(.light) .footer__cta .line2 { color: var(--magenta); }
+    }
+    body.dark {
+      --bg:            #111111;
+      --text-primary:  #F5F5F5;
+      --text-secondary:#AAAAAA;
+      --text-muted:    #666666;
+      --divider:       #2A2A2A;
+      --surface:       #1A1A1A;
+      --nav-bg:        rgba(17,17,17,0.92);
+      --accent-light:  #2a2600;
+    }
+    body.dark .footer__cta .line2 { color: var(--magenta); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      :root { --pad-x: 24px; }
+      .project-body {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px var(--pad-x) 80px;
+      }
+      .sidebar { position: static; }
+      .sidebar__block { margin-bottom: 20px; padding-bottom: 20px; }
+      .sidebar__inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .archetypes { grid-template-columns: 1fr; }
+      .cg-grid { grid-template-columns: 1fr; }
+      .empathy-grid { grid-template-columns: 1fr; }
+      .img-grid--3 { grid-template-columns: repeat(2, 1fr); }
+      .img-grid--4 { grid-template-columns: repeat(2, 1fr); }
+      .stat-row { gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      :root { --pad-x: 20px; }
+      .nav__links { gap: 20px; }
+      .project-hero { padding: 48px 0 40px; }
+      .img-grid--3, .img-grid--2 { grid-template-columns: 1fr; }
+      .archetypes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Ryan Wood, home">
+        Ryan <span>Wood</span><span class="nav__logo-period" aria-hidden="true">.</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (opens in new tab)</span></a></li>
+      </ul>
+      <button
+        class="dark-toggle"
+        id="dark-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >dark</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="project-hero__inner">
+      <a href="index.html" class="project-hero__back">All Work</a>
+
+      <p class="project-hero__label">UX Design &amp; Research</p>
+      <h1 class="project-hero__title">
+        Sprout<br>Society<span class="project-hero__period">.</span>
+      </h1>
+
+      <p class="project-hero__intro">
+          <!-- Hero intro: specific, credible, sets up the tension immediately -->
+        Two community gardens. Forty plots. A yearlong waitlist. No way for gardeners to find each other, ask questions, or share what they knew. I started this project thinking the problem was land. By the end, I'd designed something that treats community as the product and aeroponics as the infrastructure that makes it possible.
+      </p>
+
+      <div class="project-hero__tags" role="list" aria-label="Project tags">
+        <span class="tag tag--m" role="listitem">UX Design</span>
+        <span class="tag tag--y" role="listitem">User Research</span>
+        <span class="tag tag--c" role="listitem">Interaction Design</span>
+        <span class="tag tag--m" role="listitem">Visual Design</span>
+        <span class="tag tag--y" role="listitem">Solo Project</span>
+      </div>
+
+      <!-- WRITING NOTE: Replace src with your actual hero image path. Recommended: the polished final mockup or a brand overview spread. -->
+      <div class="project-hero__image">
+        <img
+          src="images/cover_2.webp"
+          alt="Sprout Society app: home screen, plot reservation map, and community feed displayed on three iPhone mockups"
+          width="860"
+          height="540"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="project-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Project details">
+      <div class="sidebar__block">
+        <p class="sidebar__label">Timeline</p>
+        <p class="sidebar__value">2 months</p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Role</p>
+        <p class="sidebar__value">
+          Design Lead
+          <span>User Research</span>
+          <span>UX &amp; Visual Design</span>
+        </p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Team</p>
+        <p class="sidebar__value">Solo</p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Tools</p>
+        <p class="sidebar__value">
+          <!-- WRITING NOTE: List the actual tools you used. -->
+          <span>Figma</span>
+          <span>FigJam</span>
+        </p>
+      </div>
+      <div class="sidebar__block">
+        <p class="sidebar__label">Status</p>
+        <div class="sidebar__status">
+          <span class="sidebar__dot" aria-hidden="true"></span>
+          Concept / Prototype
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="content">
+
+      <!-- 1. OVERVIEW -->
+      <section aria-labelledby="overview-heading">
+        <h2 class="section-label"><span class="dot dot--yellow-accent" aria-hidden="true"></span>Overview</h2>
+        <h3 id="overview-heading">I started with a space problem.<br>Research revealed a loneliness problem.</h3>
+        <p>
+          Traditional community gardens are land-hungry by design. In San Marcos, two local gardens together offered about 40 plots, each locked into a full-year rental. That model turns community gardening into a competitive sport most people lose before they start. I came in asking one question: could aeroponic tower systems fix the capacity math?
+        </p>
+        <p>
+          The answer was yes. But research surfaced a second problem. Beginner gardeners weren't just blocked by waitlists. Once they got a plot, they were isolated. They didn't know who else was gardening nearby, couldn't easily ask for help, and had no reliable way to build the connections that make gardening sustainable as a habit. Solving access without solving community would produce an app that people joined once and quietly abandoned.
+        </p>
+        <p>
+          The app needed two jobs: eliminate the access barrier, then give people a reason to keep coming back.
+        </p>
+
+        <!-- Key stat callout -->
+        <div class="stat-row" aria-label="Key project statistics">
+          <div class="stat">
+            <span class="stat__num">40</span>
+            <span class="stat__label">Plots available<br>in San Marcos</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">200+</span>
+            <span class="stat__label">Possible with<br>aeroponic towers</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">400%</span>
+            <span class="stat__label">Capacity<br>increase</span>
+          </div>
+        </div>
+
+        <div class="cg-grid">
+          <div class="cg-card cg-card--challenge">
+            <p class="cg-card__label">The Challenge</p>
+            <p class="cg-card__text">
+              Community gardens are built for people who already got in. Yearlong plot rentals, fixed footprints, and no digital infrastructure mean that most people who want to participate simply can't, and the ones who do have no structured way to connect with each other.
+            </p>
+          </div>
+          <div class="cg-card cg-card--goal">
+            <p class="cg-card__label">The Goal</p>
+            <p class="cg-card__text">
+              Design an app that uses aeroponic tower systems to dramatically expand capacity, makes the reservation process transparent and frictionless, and gives gardeners, especially beginners, a real social layer that turns individual plot access into a shared experience.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. RESEARCH -->
+      <section aria-labelledby="research-heading">
+        <h2 class="section-label"><span class="dot dot--cyan" aria-hidden="true"></span>Research</h2>
+        <h3 id="research-heading">A 400% capacity gain was the easy part.<br>What users actually needed was harder to see.</h3>
+
+        <p>
+          I started by visiting both San Marcos community gardens and talking to current gardeners and people on the waitlist. Then I spent time understanding aeroponic tower systems: roots suspended in air, periodically misted with nutrient solution, seeds planted in small foam inserts. Towers are vertical, modular, and far more space-efficient than soil plots. The capacity math improved dramatically on paper.
+        </p>
+        <p>
+          But those conversations kept returning to something the technology couldn't fix. The most consistent frustration wasn't "I can't get a plot" but rather "even when I do get one, I don't know what I'm doing and I have no one to ask." Isolation was as much a barrier as access. An app that only solved the reservation problem would address the symptom and miss the condition.
+        </p>
+
+        <div class="insight">
+          <p class="insight__label">What the research actually found</p>
+          <p class="insight__text">
+            Community gardening's scarcity problem is visible. Its loneliness problem is invisible. Designing only for access would produce an app people joined once and quietly abandoned.
+          </p>
+        </div>
+
+        <p>Three things had to be true for the app to work:</p>
+        <ol class="ol--numbered" aria-label="Research takeaways">
+          <li><span><strong>Capacity:</strong> Aeroponic towers could expand available plots from 40 to 200 or more in the same footprint. The physical infrastructure had to be part of the product concept, not an assumption underneath it.</span></li>
+          <li><span><strong>Transparent access:</strong> A real-time reservation system with visible waitlist position would defuse the frustration that currently makes people give up before they start.</span></li>
+          <li><span><strong>Social infrastructure:</strong> A community layer, built as an architectural equal to the reservation system rather than bolted on, would address the isolation that beginner gardeners returned to again and again.</span></li>
+        </ol>
+
+        <h4 style="font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 16px; color: var(--text-primary);">Empathy Map</h4>
+        <p>Before wireframing anything, I mapped what I was hearing. It gave the design decisions something concrete to push against.</p>
+
+        <div class="empathy-grid" role="region" aria-label="Empathy map: Says, Does, Thinks, Feels">
+          <div class="empathy-quad">
+            <p class="empathy-quad__label">Says</p>
+            <ul>
+              <li>"I wanted to start gardening, but there are no more available plots."</li>
+              <li>"It's hard to know where to start."</li>
+              <li>"I wish I could get help with gardening more easily."</li>
+            </ul>
+          </div>
+          <div class="empathy-quad">
+            <p class="empathy-quad__label">Does</p>
+            <ul>
+              <li>Emails local community gardens regularly to check for open spots.</li>
+              <li>Spends hours researching gardening basics independently rather than asking anyone.</li>
+            </ul>
+          </div>
+          <div class="empathy-quad">
+            <p class="empathy-quad__label">Thinks</p>
+            <ul>
+              <li>Wants more social connections in their life.</li>
+              <li>Thinks growing their own food would be good for them and the people around them.</li>
+            </ul>
+          </div>
+          <div class="empathy-quad">
+            <p class="empathy-quad__label">Feels</p>
+            <ul>
+              <li>Frustrated by how hard it is to secure a plot.</li>
+              <li>Anxious about failing as a beginner once they do get access.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. USER ARCHETYPES -->
+      <section aria-labelledby="archetypes-heading">
+        <h2 class="section-label"><span class="dot dot--yellow-accent" aria-hidden="true"></span>User Archetypes</h2>
+        <h3 id="archetypes-heading">Two distinct users. One shared frustration, two different needs.</h3>
+        <p>
+          The research surfaced two distinct users. The Plot Seeker is blocked before they begin and needs the system out of their way. The Green Thumb got in but feels lost and needs people to learn from. Designing for one at the expense of the other would have produced a product that works for half the audience. That's why reservation and community became equal tabs, not a primary feature with an afterthought attached.
+        </p>
+
+        <div class="archetypes">
+          <div class="archetype archetype--seeker">
+            <p class="archetype__name">The Plot Seeker</p>
+            <p class="archetype__tagline">"I've been on the waitlist for eight months."</p>
+            <p class="archetype__section-title">Behaviors</p>
+            <ul>
+              <li>Wants to garden but has no outdoor space. Lives in an apartment and depends entirely on shared infrastructure.</li>
+              <li>Emails the garden coordinator regularly to check availability. Has learned to expect disappointment.</li>
+              <li>Has mostly stopped researching technique. Why learn if there's nowhere to practice?</li>
+            </ul>
+            <p class="archetype__section-title">Core Needs</p>
+            <ul>
+              <li>A reservation system that respects their time: transparent availability, honest waitlist position, no ambiguity.</li>
+              <li>Real confirmation. Not just a receipt — visible proof they're in the queue and moving forward.</li>
+              <li>Low friction from approval to first day at the garden: clear next steps, no dead ends.</li>
+            </ul>
+          </div>
+          <div class="archetype archetype--thumb">
+            <p class="archetype__name">The Green Thumb</p>
+            <p class="archetype__tagline">"I have a plot. I have no idea what I'm doing."</p>
+            <p class="archetype__section-title">Behaviors</p>
+            <ul>
+              <li>Got access through persistence. Feels isolated. Doesn't know the other gardeners and won't ask basic questions publicly.</li>
+              <li>Spends hours on YouTube and Reddit researching gardening rather than asking the experienced people standing 20 feet away.</li>
+              <li>Shows up to the garden, does their work, leaves. The community aspect is invisible.</li>
+            </ul>
+            <p class="archetype__section-title">Core Needs</p>
+            <ul>
+              <li>Low-stakes ways to ask questions and get help from people with more experience.</li>
+              <li>Visibility into who else is gardening nearby. Shared context, not just shared space.</li>
+              <li>Tools that make skill development feel achievable, not overwhelming.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. USER JOURNEY -->
+      <section aria-labelledby="journey-heading">
+        <h2 class="section-label"><span class="dot dot--cyan" aria-hidden="true"></span>User Journey</h2>
+        <h3 id="journey-heading">From idea to community.</h3>
+        <p>
+          Mapping the user's path across Idea, Prep, and Outcome gave the research a structure to work against. The actions and goals confirmed what I already expected. The pain points told me something I wasn't expecting.
+        </p>
+        <p>
+          The Idea stage pain point is what gave me the community page. Users were overwhelmed by the amount of gardening information and had no one to ask. Not as a feature added to a reservation tool, but as a core reason to open the app at all. If someone could post a question and get a response from a gardener two towers over, that changes what the product is. It stops being a booking system and starts being a place people want to return to.
+        </p>
+        <p>
+          The other two pain points sharpened that decision. Difficulty finding relevant discussions in the Prep stage meant the feed couldn't just be a chronological stream. It needed to be searchable and organized by topic. Limited interaction in the Outcome stage meant passive content wouldn't cut it. The product had to actively surface conversations and make it easy to respond, not just broadcast.</p>
+
+        <div class="img-single" style="margin-top: 24px;">
+          <img
+            src="images/user_journey.png"
+            alt="User journey map with five rows — Actions, Goals, Feelings, Opportunities, and Pain Points — across three stages: Idea, Prep, and Outcome. Idea stage: user decides to join a community garden, wants gardening knowledge, feels excited, sees opportunity for tutorials, feels overwhelmed by information. Prep stage: finds Sprout Society, browses community posts, messages other gardeners, participates in events, has difficulty finding relevant discussions. Outcome stage: quickly finds and reserves a plot, engages in conversations with other gardeners, community bonds strengthen, shares personal experiences, limited interaction from other users."
+            loading="lazy"
+            width="1270"
+            height="953"
+          />
+        </div>
+      </section>
+
+      <!-- 5. PROCESS -->
+      <section aria-labelledby="process-heading">
+        <h2 class="section-label"><span class="dot dot--yellow" aria-hidden="true"></span>Process</h2>
+        <h3 id="process-heading">From sketches to a second pass.</h3>
+
+        <p>
+          The project moved through four phases: lo-fi wireframes to map the core flows, brand and visual system work to establish an identity, a first high-fidelity build to stress-test the design, and a refined second pass once I identified what wasn't working. 
+        </p>
+
+        <div class="process-steps" role="list" aria-label="Design process steps">
+          <div class="process-step" role="listitem">
+            <div class="process-step__num" aria-hidden="true">1</div>
+            <div class="process-step__body">
+              <p class="process-step__title">Lo-Fi Wireframes: Map the Critical Paths First</p>
+              <p class="process-step__desc">
+                I focused the wireframes entirely on onboarding and plot reservation. Those are the two flows where getting it wrong ends the session before the app has proven anything. For plot selection, I took cues from how movie theaters sell seats: a map where users see the physical garden layout and choose a specific tower. That made the reservation feel real rather than abstract. It also separated this from any generic booking tool.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" role="listitem">
+            <div class="process-step__num" aria-hidden="true">2</div>
+            <div class="process-step__body">
+              <p class="process-step__title">Brand and Visual System: Community Has to Be in the Mark</p>
+              <p class="process-step__desc">
+                I explored several logo directions before committing to a sprouting plant with an embedded smiley face. The constraint I set for myself: the logo had to communicate the community angle without text, because it would appear as an icon at small sizes. Logos that only work at full size aren't logos; they're illustrations. The smiley had to be subtle enough to feel considered rather than cutesy, and the plant had to read clearly at 32px. The final version felt warm without being childish.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" role="listitem">
+            <div class="process-step__num" aria-hidden="true">3</div>
+            <div class="process-step__body">
+              <p class="process-step__title">High-Fidelity v1: First Build</p>
+              <p class="process-step__desc">
+                With the wireframes and brand system in place, I moved into high fidelity. The interaction held up and task completion tested well. But the visual design felt clinical and flat. It communicated utility without warmth, and warmth was the product's entire personality promise. The color application was too timid, the type hierarchy wasn't earning its weight, and the UI read like a productivity tool rather than something people would want to return to. Shipping it would have been the safe call. I didn't.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" role="listitem">
+            <div class="process-step__num" aria-hidden="true">4</div>
+            <div class="process-step__body">
+              <p class="process-step__title">High-Fidelity v2: Editing With a Specific Critique in Hand</p>
+              <p class="process-step__desc">
+                Having a precise articulation of what was wrong with v1 made v2 faster and more focused than the first build. I moved the navigation bar to the bottom for thumb reachability, pushed the color system harder so the brand read as warm and intentional rather than default-green, tightened information density throughout, and cut visual elements that weren't earning their space. The result was leaner, more consistent, and matched the tone of the product it was supposed to be.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lo-fi wireframes -->
+        <h4 style="font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 8px; color: var(--text-primary);">Lo-Fi Wireframes</h4>
+        <p>Wireframes focused on the two flows where getting it wrong has the most consequences: onboarding and plot reservation.</p>
+
+        <div class="img-grid img-grid--3">
+          <img
+            src="images/lofi_login.png"
+            alt="Lo-fi wireframe: Login and onboarding flow showing username, password, and sign-in fields"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+          <img
+            src="images/lofi_reserve.png"
+            alt="Lo-fi wireframe: Plot reservation map showing a grid of aeroponic tower slots across two garden locations"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+          <img
+            src="images/low_fi_home.png"
+            alt="Lo-fi wireframe: Home screen showing community feed posts and navigation structure"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+        </div>
+        <p class="img-caption">Early wireframes covering onboarding, map-based plot selection, and the home tab structure.</p>
+
+        <!-- Brand / UI design -->
+        <h4 style="font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 8px; color: var(--text-primary);">Brand &amp; Visual System</h4>
+        <p>
+          The brand needed to communicate warmth and community without leaning on clichés: no generic leaf icons, no sterile health-app aesthetic. I set a hard constraint: the logo had to work at icon size. That forced a level of clarity and intentionality that shaped the whole visual direction. The smiley embedded in the sprout had to be legible at 32px and feel like a considered design choice at full size, not a decoration.
+        </p>
+
+        <div class="ss-palette" aria-label="Sprout Society color palette: Seedling, Mist, Spade, Shade">
+          <div class="ss-palette__swatch" style="background: #71b043;">
+            <div class="ss-palette__swatch-inner ss-palette__swatch-inner--dark">
+              <p class="ss-palette__name">Seedling</p>
+              <p class="ss-palette__hex">#71b043</p>
+            </div>
+          </div>
+          <div class="ss-palette__swatch" style="background: #f3f0f5;">
+            <div class="ss-palette__swatch-inner ss-palette__swatch-inner--light">
+              <p class="ss-palette__name">Mist</p>
+              <p class="ss-palette__hex">#f3f0f5</p>
+            </div>
+          </div>
+          <div class="ss-palette__swatch" style="background: #454955;">
+            <div class="ss-palette__swatch-inner ss-palette__swatch-inner--dark">
+              <p class="ss-palette__name">Spade</p>
+              <p class="ss-palette__hex">#454955</p>
+            </div>
+          </div>
+          <div class="ss-palette__swatch" style="background: #0e0c0d;">
+            <div class="ss-palette__swatch-inner ss-palette__swatch-inner--dark">
+              <p class="ss-palette__name">Shade</p>
+              <p class="ss-palette__hex">#0e0c0d</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-grid img-grid--2 brand-logos" style="margin-top: 24px;">
+          <img
+            src="images/primary_logo_ss.jpg"
+            alt="Sprout Society primary logo: bold green wordmark reading Sprout Society with the smiley character embedded in the lettering"
+            loading="lazy"
+            width="420"
+            height="280"
+          />
+          <img
+            src="images/secondary_logo_ss.jpg"
+            alt="Sprout Society secondary logo: same wordmark in black for use on light backgrounds"
+            loading="lazy"
+            width="420"
+            height="280"
+          />
+        </div>
+        <div style="margin-top: 12px; width: 120px;">
+          <img
+            src="images/app_icon_ss.jpg"
+            alt="Sprout Society app icon: green circular character with a star-shaped sprout on top and a smiling face"
+            loading="lazy"
+            width="300"
+            height="300"
+            style="width: 120px; height: 120px; border-radius: 8px; border: 1px solid var(--divider); display: block;"
+          />
+        </div>
+        <p class="img-caption">Primary green logo (left), secondary black logo (right), and app icon.</p>
+
+        <!-- HiFi v1 -->
+        <h4 style="font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 8px; color: var(--text-primary);">High-Fidelity v1</h4>
+        <p>
+          The first build had all the right structure and interaction. The visual language wasn't there yet. These screens show where it landed before I went back in.
+        </p>
+
+        <div class="img-grid img-grid--4" style="margin-top: 24px;">
+          <img
+            src="images/onboarding_ss.png"
+            alt="High-fidelity v1 screen: Sprout Society sign-in screen with logo over an aeroponic greenhouse background"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+          <img
+            src="images/tower_pick_ss.png"
+            alt="High-fidelity v1 screen: Plot reservation map showing available and reserved aeroponic tower spots at Alamo and Dunbar gardens"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+          <img
+            src="images/home_page_ss.png"
+            alt="High-fidelity v1 screen: Community feed showing gardener posts, a harvest photo, and a workshop announcement"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+          <img
+            src="images/tower_edit_ss.png"
+            alt="High-fidelity v1 screen: Tower control panel with nutrient mist sliders for nitrogen, phosphorus, and potassium, plus a live camera feed"
+            loading="lazy"
+            width="300"
+            height="600"
+          />
+        </div>
+        <p class="img-caption">Sign-in, plot reservation map, community feed, and tower controls. First pass.</p>
+
+        <!-- HiFi v2 -->
+        <h4 style="font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 8px; color: var(--text-primary);">High-Fidelity v2</h4>
+        <p>
+          The changes from v1 to v2 were specific: bottom navigation for thumb reachability, a color system pushed hard enough to actually communicate warmth, and tighter information density throughout. Not cosmetic. Corrections to the gap between what the product said it was and how it felt to use.
+        </p>
+
+        <h5 style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 32px 0 8px;">Onboarding &amp; Home</h5>
+        <div class="vimeo-wrap">
+          <iframe
+            src="https://player.vimeo.com/video/1176200387?badge=0&autopause=0&player_id=0&app_id=58479"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            title="Sprout Society: onboarding and home screen flow"
+          ></iframe>
+        </div>
+        <p class="img-caption" style="margin-top: 10px;">Onboarding flow and home screen: sign-in, community feed, and navigation.</p>
+
+        <h5 style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 32px 0 8px;">Plot Reservation</h5>
+        <div class="vimeo-wrap">
+          <iframe
+            src="https://player.vimeo.com/video/1176200338?badge=0&autopause=0&player_id=0&app_id=58479"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            title="Sprout Society: plot reservation map flow"
+          ></iframe>
+        </div>
+        <p class="img-caption" style="margin-top: 10px;">Map-based tower selection: choose a location, pick a season, reserve a spot.</p>
+
+      </section>
+
+      <!-- 5. OUTCOME -->
+      <section aria-labelledby="outcome-heading">
+        <h2 class="section-label"><span class="dot dot--yellow-accent" aria-hidden="true"></span>Outcome</h2>
+        <h3 id="outcome-heading">What I learned by going back and doing it again.</h3>
+
+        <p>
+          Sprout Society never shipped. There's no conversion rate to report, no A/B test to cite. What I have is a complete design cycle from research through prototype, and the calls I made along the way. The one that mattered most: deciding, after a fully functional high-fidelity build, that the work wasn't good enough and building it again.
+        </p>
+        <p>
+          The user test didn't flag it. Task completion was fine. It came from looking at the work honestly and seeing that it communicated efficiency when the product's entire promise was warmth. Those are opposite things. Shipping it would have meant putting out something that says "community" and feels like a scheduling tool.
+        </p>
+        <p>
+          The v2 rebuild was faster and more focused than the first because I went into it with a specific critique. A good v1 isn't the one you ship. It's the one that gives you enough information to build the right thing.
+        </p>
+
+        <div class="takeaways" style="margin-top: 32px;">
+          <div class="takeaway">
+            <p class="takeaway__title">The invisible problem is usually the real one</p>
+            <p class="takeaway__desc">The capacity constraint was obvious and quantifiable. I knew about it before I talked to a single user. The loneliness problem was invisible until I listened for it. Research that only confirms what you already suspect is research that isn't doing its job. The community tab exists because I went looking for what I wasn't expecting.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Design judgment means knowing when to stop and when to go back</p>
+            <p class="takeaway__desc">Finishing isn't the same as being done. The first high-fidelity build was technically complete and tested well on task completion. It was also wrong in a way that mattered. Recognizing that, and being willing to say so clearly and specifically rather than just "I wasn't happy with it," is a skill that only develops through repeated honest evaluation of your own work.</p>
+          </div>
+          <div class="takeaway">
+            <p class="takeaway__title">Domain research is design research</p>
+            <p class="takeaway__desc">Understanding how aeroponics actually works, including the physical tower structure, the misting intervals, and the nutrient solution management, made the tower control panel a natural product feature rather than a speculative add-on. Without it, you're guessing at features. With it, you have specific reasons for everything you include.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 40px;"><strong>If this moved toward production, the first three things I'd validate:</strong></p>
+        <ol class="ol--numbered" aria-label="Future improvements">
+          <li><span><strong>Whether richer plot visualization drives connection.</strong> The current map shows availability. A more useful version shows what's growing in nearby towers, which creates natural conversation starters between neighbors. I'd test whether that visibility actually increases social interaction, or just adds visual complexity.</span></li>
+          <li><span><strong>Whether the manual add flow scales.</strong> Adding a single plant is fine. Adding a full season's worth of plants at setup is a different UX problem. I'd run a task test specifically on bulk-adding to find out where the friction lives before committing to a solution.</span></li>
+          <li><span><strong>Whether contextual shopping increases conscious purchasing or just purchasing.</strong> A real-time shopping integration surfacing relevant seeds and supplies based on what a user is growing could be genuinely useful, or it could undermine the "conscious community" positioning by turning the app into a storefront. That's a hypothesis worth testing before building.</span></li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:0 var(--pad-x);">
+      <p class="footer__cta">Let's make something<br><span class="line2">worth looking at.</span></p>
+      <div class="footer__meta">
+        <p class="footer__info" id="footer-made" style="cursor:pointer;" onclick="(function(){var p=['made with care','made with vibes','made with intention','made with flair','made with purpose','made with dare','made with caffeine','made with stubbornness'];var e=document.getElementById('footer-made');var i=((e.dataset.idx|0)+1)%p.length;e.dataset.idx=i;e.innerHTML=p[i]+' &middot; ryan wood &middot; austin, tx';})()">made with care · ryan wood · austin, tx</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="/cdn-cgi/l/email-protection#89fbf0e8e7fee6e6edc9ecf1e8e4f9e5eca7eae6e4">email</a>
+          <a href="https://ryanhwood.com/s/resume_aug.pdf" target="_blank" rel="noopener">résumé<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://www.linkedin.com/in/ryanhwood" target="_blank" rel="noopener">linkedin<span class="sr-only"> (opens in new tab)</span></a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Sticky nav
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Section label scroll reveal
+    (function() {
+      var labels = document.querySelectorAll('.section-label');
+      labels.forEach(function(el) { el.classList.add('animate'); });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      labels.forEach(function(el) { io.observe(el); });
+    })();
+
+    // Dark mode
+    (function() {
+      var btn = document.getElementById('dark-toggle');
+      if (!btn) return;
+      var stored = localStorage.getItem('rw-theme');
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === null && sysDark);
+      if (isDark) {
+        document.body.classList.add('dark');
+        document.body.classList.remove('light');
+        btn.textContent = 'light';
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        document.body.classList.add('light');
+        document.body.classList.remove('dark');
+        btn.textContent = 'dark';
+        btn.setAttribute('aria-pressed', 'false');
+      }
+      btn.addEventListener('click', function() {
+        var nowDark = document.body.classList.toggle('dark');
+        document.body.classList.toggle('light', !nowDark);
+        btn.textContent = nowDark ? 'light' : 'dark';
+        btn.setAttribute('aria-pressed', nowDark ? 'true' : 'false');
+        localStorage.setItem('rw-theme', nowDark ? 'dark' : 'light');
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('rw-theme')) {
+          if (e.matches) {
+            document.body.classList.add('dark');
+            document.body.classList.remove('light');
+            btn.textContent = 'light';
+            btn.setAttribute('aria-pressed', 'true');
+          } else {
+            document.body.classList.add('light');
+            document.body.classList.remove('dark');
+            btn.textContent = 'dark';
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        }
+      });
+    })();
+    // Palette hover
+    (function() {
+      var swatches = document.querySelectorAll('.ss-palette__swatch');
+      swatches.forEach(function(swatch) {
+        swatch.addEventListener('mouseenter', function() {
+          swatches.forEach(function(s) {
+            s.classList.remove('is-expanded');
+            s.classList.add('is-compressed');
+          });
+          swatch.classList.remove('is-compressed');
+          swatch.classList.add('is-expanded');
+        });
+        swatch.addEventListener('mouseleave', function() {
+          swatches.forEach(function(s) {
+            s.classList.remove('is-expanded', 'is-compressed');
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
